@@ -7,15 +7,30 @@ En este repo está todo lo que usamos en el taller: una **smart wallet post-cuá
 
 <table>
 <tr>
-<td align="center"><img src="docs/qr-claim.svg" width="200" alt="QR para reclamar el NFT"><br><b>Reclama tu NFT</b><br><a href="https://poap-gdg-claim.vercel.app">poap-gdg-claim.vercel.app</a></td>
-<td align="center"><img src="docs/qr-repo.svg" width="200" alt="QR de este repositorio"><br><b>Este repositorio</b><br><a href="https://github.com/IanHerez/poap-gdg">github.com/IanHerez/poap-gdg</a></td>
+<td align="center"><a href="https://join.tangem.com/MsTz/6d72kc9w"><img src="docs/qr-tangem.svg" width="220" alt="QR para obtener tu Tangem Wallet"></a><br><b>Obtén tu Tangem Wallet</b><br><a href="https://join.tangem.com/MsTz/6d72kc9w">join.tangem.com/MsTz/6d72kc9w</a></td>
+<td align="center"><img src="docs/qr-claim.svg" width="160" alt="QR para reclamar el NFT"><br><b>Reclama tu NFT</b><br><a href="https://poap-gdg-claim.vercel.app">poap-gdg-claim.vercel.app</a></td>
+<td align="center"><img src="docs/qr-repo.svg" width="160" alt="QR de este repositorio"><br><b>Este repositorio</b><br><a href="https://github.com/IanHerez/poap-gdg">github.com/IanHerez/poap-gdg</a></td>
 </tr>
 </table>
+
+## Tangem Wallet: tu llave en una tarjeta
+
+Este taller es posible gracias a **[Tangem](https://join.tangem.com/MsTz/6d72kc9w)**. Tangem es una hardware wallet del tamaño de una tarjeta:
+
+- **Sin frase secreta.** La llave privada nace dentro del chip y nunca sale de él. Tu respaldo son 2 o 3 tarjetas con la misma wallet.
+- **Chip certificado EAL6+**, desarrollado con Samsung Semiconductors. Firmware revisado por Kudelski Security y Riscure.
+- **Firmas acercando la tarjeta a tu teléfono por NFC.** Sin batería, sin cables.
+- **Más de 100 redes y 20,000 activos**, incluida Stellar.
+
+👉 **[Consigue tu Tangem Wallet aquí](https://join.tangem.com/MsTz/6d72kc9w)** y úsala en el **track Tangem del hackathon** con el [MCP de Tangem](https://mcp.tangem.org/mcp): un agente de IA prepara la transacción y tú la apruebas tocando la tarjeta.
+
+<sub>Datos de tangem.com, diciembre 2026.</sub>
 
 ## Elige tu nivel
 
 | Nivel | Qué haces | Necesitas | Tiempo |
 |---|---|---|---|
+| [0 · Tangem](#tangem-wallet-tu-llave-en-una-tarjeta) | Consigues tu hardware wallet | Escanear el QR | 1 min |
 | [1 · Reclama tu NFT](#nivel-1--reclama-tu-nft) | Creas una wallet con tu huella y acuñas tu badge | Tu celular | 2 min |
 | [2 · Wallet post-cuántica](#nivel-2--tu-wallet-post-cuántica) | Creas una wallet con firma ML-DSA y acuñas con ella | Laptop con Node (macOS o Windows) | 10 min |
 | [3 · Retos](#nivel-3--retos) | Modificas los contratos en Rust | Rust y `stellar-cli` | Para el hackathon |
@@ -178,7 +193,7 @@ El contrato está en [`contracts/pq-account/src/lib.rs`](contracts/pq-account/sr
 | Medio | Wallet híbrida: exige firma Ed25519 **y** ML-DSA | `ed25519_verify` + `ml_dsa_44_verify` en `__check_auth` |
 | Difícil | Límite de gasto diario en la wallet post-cuántica | Revisa `auth_contexts` y guarda lo gastado por día |
 | Difícil | Recuperación: una segunda llave que puede reemplazar la principal | Una función `rotate` que solo autoriza la llave de respaldo |
-| Track Tangem | Reglas entre un agente de IA y la firma con la tarjeta | Construye sobre el MCP de Tangem: `mcp.tangem.org/mcp` |
+| **Track Tangem** | Reglas entre un agente de IA y la firma con la tarjeta: límites, direcciones permitidas, alertas | Construye sobre el MCP de Tangem (`mcp.tangem.org/mcp`). [Consigue tu tarjeta](https://join.tangem.com/MsTz/6d72kc9w) |
 
 Escribe tests en `contracts/*/src/test.rs` y corre `cargo test`.
 
@@ -261,3 +276,5 @@ Detalles técnicos de la app de reclamo en [`claim/README.md`](claim/README.md).
 - [OpenZeppelin Stellar Contracts](https://developers.stellar.org/docs/tools/openzeppelin-contracts): tokens y NFTs auditados para producción
 
 ¿Dudas o construiste algo? Escríbeme en X o Instagram: **@IanClavely**.
+
+**[Obtén tu Tangem Wallet → join.tangem.com/MsTz/6d72kc9w](https://join.tangem.com/MsTz/6d72kc9w)**

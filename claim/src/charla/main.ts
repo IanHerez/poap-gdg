@@ -8,6 +8,7 @@ import { ml_dsa44 } from "@noble/post-quantum/ml-dsa.js";
 import { EXPLORER } from "../config.js";
 import { totalSupply } from "../poap.js";
 import { pqWalletMint } from "./pq-chain.js";
+import { TANGEM_LOGO } from "./tangem-logo.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const short = (h: string, n = 24) => (h.length > n * 2 ? `${h.slice(0, n)}…${h.slice(-8)}` : h);
@@ -77,6 +78,26 @@ slides.forEach((s, i) => {
   const num = s.querySelector(".folio span:last-child");
   if (num && /^\d+$/.test(num.textContent!.trim())) num.textContent = String(i + 1).padStart(2, "0");
 });
+// Logo de Tangem en el encabezado de cada sección, excepto «Quién te habla».
+slides.forEach((s) => {
+  if (s.id === "yo") return;
+  const folio = s.querySelector(".folio");
+  const last = folio?.lastElementChild;
+  if (!folio || !last) return;
+  const right = document.createElement("span");
+  right.className = "folio-r";
+  folio.replaceChild(right, last);
+  right.insertAdjacentHTML("afterbegin", `<span class="folio-tg">${TANGEM_LOGO}</span>`);
+  right.append(last);
+});
+document.querySelectorAll("[data-tg]").forEach((el) => (el.innerHTML = TANGEM_LOGO));
+
+// QR de Tangem siempre a la mano: botón flotante y tecla T
+const overlay = $("tg-overlay");
+const toggleQR = (show = overlay.hidden) => (overlay.hidden = !show);
+$("tg-fab").onclick = () => toggleQR(true);
+overlay.onclick = () => toggleQR(false);
+const QR_SLIDES = new Set(["portada", "empieza", "nft", "cierre"]);
 let current = 0;
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) {
@@ -84,6 +105,7 @@ const io = new IntersectionObserver((entries) => {
     const el = e.target as HTMLElement;
     el.classList.add("seen");
     current = slides.indexOf(el);
+    $("tg-fab").classList.toggle("hide", QR_SLIDES.has(el.id));
     $("pos").textContent = `${current + 1} / ${slides.length}`;
     $("progress").style.width = `${((current + 1) / slides.length) * 100}%`;
   }
@@ -94,6 +116,8 @@ $("prev").onclick = () => go(current - 1);
 $("next").onclick = () => go(current + 1);
 addEventListener("keydown", (e) => {
   if ((e.target as HTMLElement).tagName === "INPUT") return;
+  if (e.key === "t" || e.key === "T") { toggleQR(); return; }
+  if (e.key === "Escape") { toggleQR(false); return; }
   if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(current + 1); }
   if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(current - 1); }
 });
