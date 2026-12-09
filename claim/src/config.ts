@@ -20,3 +20,6 @@ export const WEBAUTHN_VERIFIER_ADDRESS = "CC7EKIHQP3TN4CARQDND6CEOY2UXLWWC2X5GHT
 export const NATIVE_TOKEN_CONTRACT = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 
 export const APP_NAME = "POAP GDG Tec CDMX";
+
+/** Wasm de la smart wallet post-cuántica (contracts/pq-account), ya instalado en testnet. */
+export const PQ_ACCOUNT_WASM_HASH = "ec1ab7b3068ac06edc2b3128daa54211bb5c8d42f41df5d8a8350642bcaffbc0";

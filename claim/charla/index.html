@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#121316" />
+<title>Firmas, smart wallets y la era post-cuántica · GDG Tec CDMX</title>
+<link rel="icon" href="/badge.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script type="module" src="/src/charla/main.ts"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- 1 · PORTADA -->
+<section class="slide dark" id="portada" style="justify-content:space-between">
+  <div class="folio"><span>GDG Tec de Monterrey · CDMX</span><span>Blockchain 101 · Parte práctica</span></div>
+  <div class="grid g2" style="align-items:center">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <h1 class="r">Firmas, smart wallets y la era <i class="y">post-cuántica</i></h1>
+      <p class="lead mute r" style="--i:1">Qué es una firma digital, cómo se rompe una vieja y cómo se ve una que resiste computadoras cuánticas. Todo en vivo, en esta página, sobre Stellar.</p>
+    </div>
+    <svg class="art r" style="--i:2;max-width:420px;justify-self:center" viewBox="0 0 400 400" aria-label="Una llave que se convierte en una firma">
+      <circle cx="200" cy="200" r="190" fill="none" stroke="#34353b" stroke-width="2"/>
+      <circle cx="200" cy="200" r="140" fill="none" stroke="#34353b" stroke-width="2" stroke-dasharray="4 8"/>
+      <g transform="translate(92 150)">
+        <circle cx="50" cy="50" r="46" fill="#fdda24"/>
+        <circle cx="50" cy="50" r="16" fill="#121316"/>
+        <rect x="92" y="40" width="130" height="20" fill="#fdda24"/>
+        <rect x="170" y="60" width="16" height="26" fill="#fdda24"/>
+        <rect x="200" y="60" width="16" height="36" fill="#fdda24"/>
+      </g>
+      <path class="draw" d="M70 300 C 110 250, 140 340, 180 290 S 250 250, 270 300 S 330 320, 340 280" fill="none" stroke="#eeebe3" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="folio" style="border-bottom:none;border-top:1px solid #34353b;padding:14px 0 0"><span>Ian Hernández · Clavely</span><span>@IanClavely</span></div>
+</section>
+
+<!-- 2 · QUIÉN SOY -->
+<section class="slide light" id="yo">
+  <div class="folio"><span>Quién te habla</span><span>02</span></div>
+  <div class="grid g2 fill" style="align-items:stretch">
+    <figure class="r" style="display:flex;flex-direction:column;gap:10px;max-height:78vh">
+      <img src="/charla/ian.jpg" alt="Ian Hernández frente al muro de Meridian 2026 en Lisboa" style="width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 45%;border-bottom:6px solid var(--yellow)" />
+      <figcaption class="k">Meridian 2026 · Lisboa</figcaption>
+    </figure>
+    <div style="display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+      <div><p class="k r">Ian Hernández</p><h1 class="r" style="--i:1">Clavely</h1></div>
+      <div class="rows r" style="--i:2">
+        <div><span class="k">01</span><p>Ingeniero en Redes</p></div>
+        <div><span class="k">02</span><p>CPO en SeyfertLabs</p></div>
+        <div><span class="k">03</span><p>Embajador de Tangem Wallet</p></div>
+        <div><span class="k">04</span><p>Desarrollador backend multichain, con foco en Stellar y Soroban</p></div>
+      </div>
+      <p class="mono r" style="--i:3">@IanClavely · X e Instagram</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · GENERACIONES -->
+<section class="slide dark" id="generaciones" style="justify-content:space-between">
+  <div class="folio"><span>Generaciones de blockchain</span><span>03</span></div>
+  <h2>Tres generaciones, tres preguntas distintas</h2>
+  <div class="grid g3">
+    <div class="col r"><span class="k">1ª · 2009 · Bitcoin</span><span class="big">Dinero</span><p class="mute">¿Podemos transferir valor sin un banco en medio?</p></div>
+    <div class="col r" style="--i:1"><span class="k">2ª · 2015 · Ethereum</span><span class="big">Programas</span><p class="mute">¿Y si la blockchain ejecuta cualquier código? Nacen los contratos inteligentes.</p></div>
+    <div class="col r" style="--i:2"><span class="k">3ª · hoy · Stellar, Solana, rollups</span><span class="big y">Escala</span><p class="mute">Segundos por bloque, centavos por transacción y activos reales.</p></div>
+  </div>
+  <div class="grid g3" style="border-top:1px solid #34353b;padding-top:20px">
+    <p class="mute"><b class="y">US$277 mil M</b> en stablecoins <span class="k">DefiLlama · 9 dic 2026</span></p>
+    <p class="mute"><b class="y">US$41.6 mil M</b> en activos reales tokenizados <span class="k">rwa.xyz · 30 nov 2026</span></p>
+    <p class="mute"><b class="y">México #11</b> del mundo en adopción cripto <span class="k">Chainalysis 2026</span></p>
+  </div>
+</section>
+
+<!-- 4 · SMART WALLETS -->
+<section class="slide light" id="cuentas">
+  <div class="folio"><span>Smart wallets</span><span>04</span></div>
+  <h2>Dos tipos de cuenta: una llave o un contrato</h2>
+  <svg class="art fill r" viewBox="0 0 1200 420" style="max-height:52vh" aria-label="Cuenta clásica: una llave controla la cuenta. Smart wallet: varios firmantes pasan por __check_auth">
+    <text x="0" y="24" font-size="18" fill="#5f5e5a">CUENTA CLÁSICA · G…</text>
+    <g transform="translate(20 70)">
+      <circle cx="40" cy="40" r="36" fill="#121316"/><circle cx="40" cy="40" r="12" fill="#eeebe3"/>
+      <rect x="72" y="32" width="90" height="16" fill="#121316"/><rect x="128" y="48" width="12" height="18" fill="#121316"/>
+      <text x="0" y="120" font-size="18" fill="#121316">una llave Ed25519</text>
+    </g>
+    <line class="draw" x1="210" y1="110" x2="330" y2="110" stroke="#121316" stroke-width="3"/>
+    <polygon points="330,100 348,110 330,120" fill="#121316"/>
+    <rect x="350" y="60" width="240" height="100" fill="#f8f6f1" stroke="#121316" stroke-width="2"/>
+    <text x="470" y="105" font-size="22" text-anchor="middle" fill="#121316">cuenta</text>
+    <text x="470" y="135" font-size="15" text-anchor="middle" fill="#5f5e5a">quien tiene la llave manda</text>
+    <text x="0" y="250" font-size="16" fill="#c22b30">si la pierdes o te la copian: se acabó</text>
+
+    <line x1="610" y1="0" x2="610" y2="420" stroke="#c9c3b5" stroke-width="1"/>
+
+    <text x="650" y="24" font-size="18" fill="#5f5e5a">SMART WALLET · C…</text>
+    <g font-size="17" fill="#121316">
+      <rect x="650" y="60" width="170" height="56" fill="#f8f6f1" stroke="#121316"/><text x="735" y="94" text-anchor="middle">passkey</text>
+      <rect x="650" y="140" width="170" height="56" fill="#f8f6f1" stroke="#121316"/><text x="735" y="174" text-anchor="middle">tarjeta Tangem</text>
+      <rect x="650" y="220" width="170" height="56" fill="#fdda24" stroke="#121316"/><text x="735" y="254" text-anchor="middle">llave ML-DSA</text>
+      <rect x="650" y="300" width="170" height="56" fill="#f8f6f1" stroke="#121316" stroke-dasharray="5 5"/><text x="735" y="334" text-anchor="middle">límites, 2 de 3…</text>
+    </g>
+    <g stroke="#121316" stroke-width="2" fill="none">
+      <path class="draw" d="M820 88 C 880 88, 880 200, 920 200"/><path class="draw" d="M820 168 C 880 168, 880 200, 920 200"/>
+      <path class="draw" d="M820 248 C 880 248, 880 200, 920 200"/><path class="draw" d="M820 328 C 880 328, 880 200, 920 200"/>
+    </g>
+    <rect x="920" y="150" width="270" height="100" fill="#121316"/>
+    <text x="1055" y="195" font-size="22" text-anchor="middle" fill="#fdda24">__check_auth()</text>
+    <text x="1055" y="225" font-size="15" text-anchor="middle" fill="#eeebe3">tu código decide quién firma</text>
+  </svg>
+  <p class="k">En Ethereum se llama abstracción de cuentas (ERC-4337). En Stellar viene incluida en Soroban.</p>
+</section>
+
+<!-- 5 · FIRMANTES Y TANGEM -->
+<section class="slide dark" id="firmantes">
+  <div class="folio"><span>Smart wallets · Firmantes</span><span>05</span></div>
+  <h2>Quién puede firmar por tu wallet</h2>
+  <div class="grid g2 fill" style="align-items:center">
+    <div class="rows">
+      <div class="r"><span class="k">Frase secreta</span><p>12–24 palabras en software: quien las copia, controla tu cuenta.</p></div>
+      <div class="r" style="--i:1"><span class="k">Passkey</span><p>Huella o Face ID. La llave vive en el chip del teléfono.</p></div>
+      <div class="r" style="--i:2"><span class="k">Tangem</span><p>La llave nace y vive en el chip de una tarjeta. Firmas acercándola al teléfono.</p></div>
+      <div class="r" style="--i:3"><span class="k y">Post-cuántica</span><p>ML-DSA. Stellar la verifica desde el protocolo 30.</p></div>
+    </div>
+    <svg class="art r" style="--i:2;max-width:520px;justify-self:center" viewBox="0 0 520 380" aria-label="Una tarjeta Tangem acercándose a un teléfono para firmar por NFC">
+      <rect x="300" y="30" width="180" height="320" rx="28" fill="none" stroke="#eeebe3" stroke-width="4"/>
+      <rect x="370" y="48" width="40" height="6" rx="3" fill="#eeebe3"/>
+      <text x="390" y="180" font-size="18" text-anchor="middle" fill="#eeebe3">¿Firmar?</text>
+      <rect x="330" y="210" width="120" height="44" fill="#fdda24"/><text x="390" y="238" font-size="16" text-anchor="middle" fill="#121316">acerca tu tarjeta</text>
+      <g transform="rotate(-14 150 230)">
+        <rect x="30" y="150" width="250" height="158" rx="14" fill="#1d1e22" stroke="#fdda24" stroke-width="3"/>
+        <rect x="60" y="190" width="48" height="38" rx="6" fill="#fdda24"/>
+        <path d="M60 209 H108 M84 190 V228" stroke="#1d1e22" stroke-width="2"/>
+        <text x="60" y="285" font-size="18" fill="#eeebe3">TANGEM</text>
+      </g>
+      <g fill="none" stroke="#fdda24" stroke-width="3" stroke-linecap="round">
+        <path class="pulse" d="M262 150 a 30 30 0 0 1 0 50"/><path class="pulse" style="animation-delay:.3s" d="M276 135 a 50 50 0 0 1 0 80"/><path class="pulse" style="animation-delay:.6s" d="M290 120 a 70 70 0 0 1 0 110"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 6 · AGENTES Y MCP -->
+<section class="slide light" id="agentes">
+  <div class="folio"><span>Smart wallets · Agentes de IA</span><span>06</span></div>
+  <h2>El agente propone, tú firmas con la tarjeta</h2>
+  <div class="grid g4 fill" style="align-items:center">
+    <div class="demo r"><span class="k">01</span><h3>Agente de IA</h3><p class="mute">«Mándale 10 USDC a Ana»</p></div>
+    <div class="demo r" style="--i:1"><span class="k">02</span><h3>MCP de Tangem</h3><p class="mute">Lee saldos y prepara la transacción.</p></div>
+    <div class="demo r" style="--i:2"><span class="k">03</span><h3>App Tangem</h3><p class="mute">Te muestra qué vas a firmar.</p></div>
+    <div class="demo r" style="--i:3;background:var(--yellow);border-color:var(--ink)"><span class="k">04</span><h3>Tocas la tarjeta</h3><p>Sin tu tarjeta, el agente no puede firmar.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="col"><span class="k">Track Tangem del hackathon</span><p class="mono">mcp.tangem.org/mcp</p></div>
+    <div class="col"><span class="k">Idea para construir</span><p>Reglas entre el agente y la firma: límites, direcciones permitidas, alertas.</p></div>
+  </div>
+</section>
+
+<!-- 7 · NFT DE RECUERDO -->
+<section class="slide dark" id="nft">
+  <div class="folio"><span>Tu NFT de recuerdo</span><span>07</span></div>
+  <div class="grid g2 fill" style="align-items:center">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <h1 class="r" style="font-size:clamp(44px,6.5vw,120px)">Crea tu smart wallet y <i class="y">reclama</i></h1>
+      <p class="lead mute">Escanea, confirma con tu huella y toca «Reclamar mi NFT». Mientras tanto, seguimos con las firmas.</p>
+      <p class="mono y" style="font-size:clamp(18px,2vw,30px)">poap-gdg-claim.vercel.app</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px;align-items:center">
+      <div style="background:var(--paper);padding:18px;width:min(100%,440px)"><img src="/charla/qr-claim.svg" alt="QR para reclamar el NFT" style="width:100%;display:block" /></div>
+      <p class="k">Badges acuñados: <b class="y" id="total" style="font-size:1.6em">–</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · QUÉ ES UNA FIRMA -->
+<section class="slide light" id="firma">
+  <div class="folio"><span>Firmas digitales</span><span>08</span></div>
+  <h2>Firmar es probar que tienes la llave, sin mostrarla</h2>
+  <svg class="art r" viewBox="0 0 1200 380" style="max-height:30vh" aria-label="Firmar: llave privada y mensaje producen una firma. Verificar: mensaje, firma y llave pública dan sí o no">
+    <g id="ico-key-priv" transform="translate(10 40)">
+      <circle cx="40" cy="40" r="36" fill="#fdda24" stroke="#121316" stroke-width="2"/><circle cx="40" cy="40" r="12" fill="#121316"/>
+      <rect x="74" y="32" width="86" height="16" fill="#121316"/><rect x="124" y="48" width="12" height="18" fill="#121316"/><rect x="146" y="48" width="12" height="24" fill="#121316"/>
+    </g>
+    <text x="10" y="160" font-size="17" fill="#121316">llave privada</text>
+    <text x="196" y="90" font-size="40" fill="#121316">+</text>
+    <g transform="translate(240 20)"><path d="M0 0 H80 L110 30 V130 H0 Z" fill="#f8f6f1" stroke="#121316" stroke-width="2"/><path d="M80 0 V30 H110" fill="none" stroke="#121316" stroke-width="2"/><path d="M18 52 H90 M18 72 H90 M18 92 H70" stroke="#121316" stroke-width="3"/></g>
+    <text x="240" y="178" font-size="17" fill="#121316">mensaje</text>
+    <line class="draw" x1="380" y1="85" x2="560" y2="85" stroke="#121316" stroke-width="3"/><polygon points="560,75 578,85 560,95" fill="#121316"/>
+    <text x="470" y="70" font-size="18" text-anchor="middle" fill="#121316">firmar</text>
+    <rect x="600" y="30" width="230" height="110" fill="#121316"/>
+    <path class="draw" style="--i:1" d="M625 100 C 650 50, 680 130, 710 80 S 770 50, 805 90" fill="none" stroke="#fdda24" stroke-width="5" stroke-linecap="round"/>
+    <text x="600" y="168" font-size="17" fill="#121316">firma</text>
+
+    <line x1="0" y1="215" x2="1200" y2="215" stroke="#c9c3b5"/>
+    <g transform="translate(10 250) scale(.7)"><path d="M0 0 H80 L110 30 V130 H0 Z" fill="#f8f6f1" stroke="#121316" stroke-width="3"/><path d="M18 52 H90 M18 72 H90" stroke="#121316" stroke-width="4"/></g>
+    <text x="105" y="305" font-size="32" fill="#121316">+</text>
+    <rect x="140" y="255" width="140" height="70" fill="#121316"/><path d="M155 300 C 170 270, 190 320, 210 290 S 250 275, 268 295" fill="none" stroke="#fdda24" stroke-width="4" stroke-linecap="round"/>
+    <text x="300" y="305" font-size="32" fill="#121316">+</text>
+    <g transform="translate(340 262)">
+      <circle cx="28" cy="28" r="25" fill="none" stroke="#121316" stroke-width="3"/><circle cx="28" cy="28" r="8" fill="#121316"/>
+      <rect x="52" y="22" width="60" height="12" fill="none" stroke="#121316" stroke-width="3"/>
+    </g>
+    <text x="340" y="355" font-size="17" fill="#121316">llave pública</text>
+    <line class="draw" style="--i:2" x1="500" y1="290" x2="700" y2="290" stroke="#121316" stroke-width="3"/><polygon points="700,280 718,290 700,300" fill="#121316"/>
+    <text x="600" y="275" font-size="18" text-anchor="middle" fill="#121316">verificar</text>
+    <circle cx="780" cy="290" r="40" fill="#1b8a55"/><path d="M760 290 L775 305 L802 274" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="840" y="282" font-size="18" fill="#121316">cualquiera puede comprobarla</text>
+    <text x="840" y="308" font-size="18" fill="#c22b30">cambias una letra → deja de valer</text>
+  </svg>
+  <div class="demo">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="k">En vivo · Ed25519, la firma de las cuentas de Stellar</span><span class="k" id="ed-time"></span></div>
+    <input type="text" id="ed-msg" value="Pago 10 XLM a Ana" aria-label="Mensaje a firmar" />
+    <div class="btns"><button id="ed-sign" class="primary">Firmar</button><button id="ed-tamper">Cambiar una letra del mensaje</button></div>
+    <div class="out" id="ed-out"></div>
+  </div>
+</section>
+
+<!-- 9 · HASH -->
+<section class="slide dark" id="hash">
+  <div class="folio"><span>Firmas digitales · Hash</span><span>09</span></div>
+  <h2>Antes de firmar, el mensaje se convierte en una huella</h2>
+  <div class="grid g2 fill" style="align-items:center">
+    <svg class="art r" viewBox="0 0 520 300" style="max-width:560px" aria-label="Cualquier texto entra a SHA-256 y sale una huella de 32 bytes">
+      <text x="0" y="40" font-size="18" fill="#9c9ca3">cualquier tamaño</text>
+      <rect x="0" y="60" width="120" height="180" fill="none" stroke="#eeebe3" stroke-width="2"/>
+      <path d="M15 90 H105 M15 115 H105 M15 140 H90 M15 165 H105 M15 190 H80 M15 215 H100" stroke="#9c9ca3" stroke-width="3"/>
+      <path d="M140 60 L330 120 V180 L140 240 Z" fill="#1d1e22" stroke="#fdda24" stroke-width="2"/>
+      <text x="235" y="157" font-size="22" text-anchor="middle" fill="#fdda24">SHA-256</text>
+      <rect x="360" y="130" width="160" height="40" fill="#fdda24"/>
+      <text x="440" y="157" font-size="17" text-anchor="middle" fill="#121316">32 bytes</text>
+      <text x="360" y="210" font-size="16" fill="#9c9ca3">siempre el mismo tamaño</text>
+    </svg>
+    <div class="demo">
+      <span class="k">En vivo · escribe y mira la huella</span>
+      <input type="text" id="h-in" value="Hola GDG" aria-label="Texto para el hash" />
+      <div class="out" id="h-out"></div>
+      <p class="mute" style="font-size:clamp(15px,1.2vw,19px)">Cambia una sola letra: la huella cambia por completo. Por eso firmar la huella equivale a firmar el mensaje.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · CURVA ELÍPTICA -->
+<section class="slide light" id="curva">
+  <div class="folio"><span>Firmas digitales · Curvas elípticas</span><span>10</span></div>
+  <h2>Tu llave privada es un número; la pública, un punto</h2>
+  <div class="grid g2 fill" style="align-items:center">
+    <svg class="art r" id="curve-svg" viewBox="0 0 560 460" style="max-width:620px" aria-label="Curva elíptica: sumar puntos es fácil, deshacerlo es muy difícil"></svg>
+    <div class="rows">
+      <div class="r"><span class="k">Llave privada</span><p>Un número secreto <b>k</b> de 256 bits.</p></div>
+      <div class="r" style="--i:1"><span class="k">Llave pública</span><p>El punto <b>k · G</b>: sumar el punto G consigo mismo k veces. Toma milisegundos.</p></div>
+      <div class="r" style="--i:2"><span class="k">El candado</span><p>Dado k · G, encontrar k es el <b>logaritmo discreto</b>: con computadoras normales tomaría más que la edad del universo.</p></div>
+      <div class="r" style="--i:3"><span class="k">Dónde se usa</span><p>ECDSA (Bitcoin, Ethereum) y Ed25519 (Stellar, Solana).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · ROMPER RSA -->
+<section class="slide dark" id="rsa">
+  <div class="folio"><span>Romper criptografía vieja · RSA</span><span>11</span></div>
+  <h2>RSA: multiplicar es fácil, factorizar no</h2>
+  <div class="grid g2 fill">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <p class="serif r" style="font-size:clamp(38px,5vw,84px);line-height:1">p × q = <span class="y">N</span></p>
+      <p class="mute">La llave pública es N. La privada sale de conocer p y q. Si factorizas N, puedes firmar como el dueño.</p>
+      <div class="rows">
+        <div><span class="k">1994 · RSA-129</span><p class="mute">426 bits. Unos 600 voluntarios en internet.</p></div>
+        <div><span class="k">2009 · RSA-768</span><p class="mute">768 bits. Un equipo internacional, unos 2 años de cálculo.</p></div>
+        <div><span class="k">2020 · RSA-250</span><p class="mute">829 bits. Unos 2,700 años-núcleo de CPU.</p></div>
+        <div><span class="k y">Hoy</span><p>RSA-2048 sigue en pie… contra computadoras clásicas.</p></div>
+      </div>
+    </div>
+    <div class="demo">
+      <span class="k">En vivo · factorizar una llave RSA de juguete</span>
+      <div class="btns" id="rsa-bits"></div>
+      <div class="btns"><button id="rsa-go" class="primary">Generar y romper</button></div>
+      <div class="out" id="rsa-out"></div>
+      <div class="out mute" id="rsa-hist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · ROMPER ECDSA -->
+<section class="slide light" id="ecdsa">
+  <div class="folio"><span>Romper criptografía · Un error de implementación</span><span>12</span></div>
+  <h2>Repite un número al azar y regalas tu llave</h2>
+  <div class="grid g2 fill">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="lead">Cada firma ECDSA usa un número secreto <b>k</b> que debe ser nuevo siempre. En 2010 se descubrió que Sony usaba el mismo k en todas las firmas de la PS3: con dos firmas, cualquiera calculaba su llave privada.</p>
+      <svg class="art r" viewBox="0 0 600 170" aria-label="Dos firmas con la misma r delatan el número k">
+        <rect x="0" y="20" width="250" height="60" fill="#f8f6f1" stroke="#121316"/><text x="14" y="58" font-size="18" fill="#121316">firma 1 = (</text><rect x="114" y="36" width="44" height="30" fill="#fdda24"/><text x="136" y="58" font-size="18" text-anchor="middle" fill="#121316">r</text><text x="168" y="58" font-size="18" fill="#121316">, s₁)</text>
+        <rect x="0" y="100" width="250" height="60" fill="#f8f6f1" stroke="#121316"/><text x="14" y="138" font-size="18" fill="#121316">firma 2 = (</text><rect x="114" y="116" width="44" height="30" fill="#fdda24"/><text x="136" y="138" font-size="18" text-anchor="middle" fill="#121316">r</text><text x="168" y="138" font-size="18" fill="#121316">, s₂)</text>
+        <path class="draw" d="M262 50 C 320 50, 320 90, 360 90 M262 130 C 320 130, 320 90, 360 90" fill="none" stroke="#121316" stroke-width="2"/>
+        <text x="372" y="80" font-size="17" fill="#121316">k = (z₁−z₂)/(s₁−s₂)</text>
+        <text x="372" y="110" font-size="17" fill="#c22b30">llave = (s₁·k − z₁)/r</text>
+      </svg>
+    </div>
+    <div class="demo">
+      <span class="k">En vivo · secp256k1, la curva de Bitcoin y Ethereum</span>
+      <div class="btns"><button id="ec-sign" class="primary">1 · Firmar dos pagos con el mismo k</button><button id="ec-break" disabled>2 · Recuperar la llave</button></div>
+      <div class="out" id="ec-out"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · SHOR -->
+<section class="slide accent" id="shor" style="justify-content:space-between">
+  <div class="folio"><span>La amenaza cuántica</span><span>13</span></div>
+  <h1 class="r" style="font-size:clamp(40px,6vw,104px);max-width:18ch">Una computadora cuántica grande haría todo esto fácil.</h1>
+  <svg class="art r" style="--i:1;max-height:16vh" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-label="Ondas que interfieren">
+    <path class="draw" d="M0 60 Q 50 0 100 60 T 200 60 T 300 60 T 400 60 T 500 60 T 600 60 T 700 60 T 800 60 T 900 60 T 1000 60 T 1100 60 T 1200 60" fill="none" stroke="#121316" stroke-width="3"/>
+    <path class="draw" style="--i:1" d="M0 60 Q 75 115 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60" fill="none" stroke="#121316" stroke-width="3" opacity=".5"/>
+  </svg>
+  <div class="grid g3">
+    <div class="col r"><span class="k">1994 · Shor</span><p>Un algoritmo cuántico factoriza N y resuelve el logaritmo discreto en tiempo razonable: rompe RSA, ECDSA y Ed25519.</p></div>
+    <div class="col r" style="--i:1"><span class="k">Hoy</span><p>Las máquinas cuánticas aún son pequeñas y ruidosas; nadie sabe con certeza cuándo serán suficientes.</p></div>
+    <div class="col r" style="--i:2"><span class="k">2024 · NIST</span><p>Publica los estándares post-cuánticos: ML-KEM, ML-DSA y SLH-DSA (FIPS 203, 204 y 205).</p></div>
+  </div>
+</section>
+
+<!-- 14 · TAMAÑOS -->
+<section class="slide dark" id="tamanos">
+  <div class="folio"><span>Firmas post-cuánticas · El costo</span><span>14</span></div>
+  <h2>Cada cuadro es de 32 bytes</h2>
+  <div class="rows fill" id="sizes"></div>
+  <p class="k">Cuadro tenue: llave pública · cuadro sólido: firma. Fuentes: FIPS 204, FIPS 205, discusión de CAP-0087.</p>
+</section>
+
+<!-- 15 · ML-DSA EN VIVO -->
+<section class="slide light" id="mldsa">
+  <div class="folio"><span>Firmas post-cuánticas · ML-DSA en vivo</span><span>15</span></div>
+  <h2>Una firma que resiste computadoras cuánticas</h2>
+  <div class="grid g2 fill">
+    <div class="rows">
+      <div><span class="k">Qué es</span><p>ML-DSA (FIPS 204), antes CRYSTALS-Dilithium. Basada en retículas: problemas que ni Shor sabe resolver.</p></div>
+      <div><span class="k">Llave pública</span><p><b>1,312</b> bytes (Ed25519: 32)</p></div>
+      <div><span class="k">Firma</span><p><b>2,420</b> bytes (Ed25519: 64)</p></div>
+      <div><span class="k">En Stellar</span><p>Verificación nativa desde el protocolo 30 (CAP-0087).</p></div>
+    </div>
+    <div class="demo">
+      <span class="k">En vivo · todo corre en tu navegador</span>
+      <input type="text" id="pq-msg" value="Pago 10 XLM a Ana" aria-label="Mensaje a firmar con ML-DSA" />
+      <div class="btns"><button id="pq-keygen" class="primary">1 · Crear llave ML-DSA-44</button><button id="pq-sign" disabled>2 · Firmar</button><button id="pq-tamper" disabled>3 · Alterar un byte</button></div>
+      <div class="out" id="pq-out"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · WALLET POST-CUÁNTICA ON-CHAIN -->
+<section class="slide dark" id="pqwallet">
+  <div class="folio"><span>Firmas post-cuánticas · En la red</span><span>16</span></div>
+  <h2>Tu wallet post-cuántica, en Stellar, ahora</h2>
+  <div class="grid g2 fill">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="lead mute">Una smart wallet cuyo <span class="mono y">__check_auth</span> solo acepta firmas ML-DSA. La desplegamos y acuña el POAP del evento con tu llave de la sección anterior.</p>
+      <pre class="out" style="background:#0a0b0d;padding:18px;border-left:4px solid var(--yellow)">fn __check_auth(env, payload, firma: BytesN&lt;2420&gt;, ..) {
+    let llave: BytesN&lt;1312&gt; = env.storage()…;
+    <span class="y">env.crypto().ml_dsa_44_verify(&amp;llave, &amp;payload, &amp;firma, ..);</span>
+}</pre>
+      <p class="k">contracts/pq-account · github.com/IanHerez/poap-gdg</p>
+    </div>
+    <div class="demo">
+      <span class="k">En vivo · testnet de Stellar</span>
+      <div class="btns"><button id="w-go" class="primary">Desplegar mi wallet y acuñar</button><button id="w-bad">Probar con firma alterada</button></div>
+      <ul class="log" id="w-log"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · CIERRE -->
+<section class="slide light" id="cierre" style="justify-content:space-between">
+  <div class="folio"><span>Blockchain 101 · GDG Tec de Monterrey CDMX</span><span>17</span></div>
+  <div class="grid g2" style="align-items:center">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <h1><i>Gracias</i></h1>
+      <p style="font-weight:600">Ian Hernández · Clavely</p>
+      <p class="mute">Smart contract developers: US$125 mil al año en promedio global (web3.career, nov 2026). Lo que viste hoy está en el repo.</p>
+    </div>
+    <div class="grid g3" style="gap:16px">
+      <figure style="display:flex;flex-direction:column;gap:8px"><div style="background:var(--paper);border:1px solid var(--rule-l);padding:10px"><img src="/charla/qr-repo.svg" alt="QR del repositorio" style="width:100%;display:block" /></div><figcaption class="k">Repo</figcaption></figure>
+      <figure style="display:flex;flex-direction:column;gap:8px"><div style="background:var(--paper);border:1px solid var(--rule-l);padding:10px"><img src="/charla/qr-x.svg" alt="QR a X @IanClavely" style="width:100%;display:block" /></div><figcaption class="k">X · @IanClavely</figcaption></figure>
+      <figure style="display:flex;flex-direction:column;gap:8px"><div style="background:var(--paper);border:1px solid var(--rule-l);padding:10px"><img src="/charla/qr-ig.svg" alt="QR a Instagram @IanClavely" style="width:100%;display:block" /></div><figcaption class="k">Instagram · @IanClavely</figcaption></figure>
+    </div>
+  </div>
+  <div class="folio" style="border-bottom:none;border-top:1px solid var(--rule-l);padding:14px 0 0"><span>github.com/IanHerez/poap-gdg</span><span>poap-gdg-claim.vercel.app/charla</span></div>
+</section>
+
+<nav class="nav" aria-label="Navegación"><button id="prev" aria-label="Anterior">↑</button><span id="pos">1 / 17</span><button id="next" aria-label="Siguiente">↓</button></nav>
+</body>
+</html>

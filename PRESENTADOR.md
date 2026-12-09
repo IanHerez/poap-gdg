@@ -77,3 +77,25 @@ ALTERAR_FIRMA=1 npm run mint         # solo con una wallet que aún no acuña: d
 ./scripts/deploy.sh clavely https://poap-gdg-claim.vercel.app/metadata.json 0
 ```
 Después actualiza el `CONTRACT_ID` en `claim/src/config.ts`, `claim/public/proyector/config.js` y `docs/config.js`, y despliega la app (ver [`claim/README.md`](claim/README.md)).
+
+## Charla web (reemplaza el deck)
+
+URL: **https://poap-gdg-claim.vercel.app/charla** · navega con ↑ ↓ / espacio.
+
+| # | Sección | Qué haces en vivo |
+|---|---|---|
+| 1–3 | Portada, quién soy, generaciones | — |
+| 4–6 | Smart wallets, firmantes, Tangem + MCP | Mención del track Tangem (`mcp.tangem.org/mcp`) |
+| 7 | NFT de recuerdo | Deja el QR; el contador se actualiza solo |
+| 8 | Qué es una firma | Firmar con Ed25519 → «Cambiar una letra» → ✗ |
+| 9 | Hash | Cambia una letra de "Hola GDG" |
+| 10 | Curva elíptica | — |
+| 11 | Romper RSA | 64 bits (instantáneo) → 96 bits (~3 s). Lee las estimaciones de 2048 bits |
+| 12 | ECDSA con k repetido (PS3) | Botón 1 → botón 2: llave robada |
+| 13–14 | Shor, tamaños | — |
+| 15 | ML-DSA en el navegador | Crear llave → firmar → alterar un byte |
+| 16 | Wallet PQ on-chain | «Desplegar mi wallet y acuñar» (~20 s), luego «firma alterada» → rechazada |
+| 17 | Cierre | QRs |
+
+Cada clic en la sección 16 crea una wallet nueva y acuña un badge en el POAP del evento (cuenta en el contador).
+Prueba E2E desde terminal: `cd claim && node --experimental-strip-types scripts/test-pq-chain.ts [--tamper]`.

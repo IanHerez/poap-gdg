@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { handleRelay } from "./api/_relay.js";
 
@@ -27,5 +28,14 @@ function devRelay(env: Record<string, string>): Plugin {
 
 export default defineConfig(({ mode }) => ({
   plugins: [devRelay(loadEnv(mode, process.cwd(), ""))],
-  build: { target: "es2022" },
+  build: {
+    target: "es2022",
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, "index.html"),
+        charla: resolve(import.meta.dirname, "charla/index.html"),
+      },
+    },
+  },
+  worker: { format: "es" },
 }));

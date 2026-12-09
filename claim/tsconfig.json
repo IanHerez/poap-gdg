@@ -12,5 +12,6 @@
     "verbatimModuleSyntax": false,
     "esModuleInterop": true
   },
-  "include": ["src", "api", "vite.config.ts", "scripts"]
+  "include": ["src", "api", "vite.config.ts", "scripts"],
+  "exclude": ["scripts/test-pq-chain.ts"]
 }
