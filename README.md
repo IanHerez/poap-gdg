@@ -19,6 +19,10 @@ Cada asistente acuña un **NFT de asistencia soulbound** (intransferible) en la 
 
 > La llave del admin vive en `~/.config/stellar/identity/clavely.toml`. No la subas a GitHub.
 
+## 🔐 Claim con passkey (sin Freighter)
+
+**https://poap-gdg-claim.vercel.app**: los asistentes crean una smart wallet con su huella o Face ID y reclaman el NFT; el relayer de OpenZeppelin paga la comisión. El código está en [`claim/`](claim/README.md) y el QR en `docs/qr-claim.svg`. La página de `docs/` con Freighter queda como plan B y como proyector (`?modo=proyector`).
+
 ```
 poap-gdg/
 ├── contracts/poap/src/lib.rs   ← el contrato (comentado para enseñar)

@@ -1,6 +1,17 @@
 # 🎟️ Guía del asistente · Blockchain 101 · GDG Tec CDMX
 
-## Nivel 1 · Acuña tu NFT de asistencia (5 min, sin programar)
+## Nivel 1 · Reclama tu NFT con tu huella (2 min, desde el celular)
+
+1. Escanea el QR de la pantalla.
+2. Escribe tu nombre y toca **Crear mi wallet con passkey**.
+3. Confirma con tu huella, Face ID o el PIN de tu dispositivo.
+   - Se crea una *smart wallet* en Stellar, controlada por ese passkey. Sin frase secreta y sin extensiones.
+4. Toca **Reclamar mi NFT** y confirma otra vez. Nosotros pagamos la comisión.
+5. ¡Listo! Busca tu número en la pantalla del proyector 🎉
+
+¿Cambiaste de navegador? Toca **Ya tengo wallet · Entrar** y elige tu passkey.
+
+### Alternativa: con la extensión Freighter
 
 1. Instala la extensión **Freighter**: https://www.freighter.app (Chrome / Brave / Firefox).
 2. Crea una wallet nueva. **Guarda tu frase secreta.** Nunca se la compartas a nadie.

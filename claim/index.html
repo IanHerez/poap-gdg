@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0E1322" />
+  <title>Reclama tu POAP · GDG Tec CDMX · Blockchain 101</title>
+  <link rel="icon" href="/badge.svg" />
+</head>
+<body>
+<main>
+  <img class="badge" src="/badge.svg" alt="Badge del workshop Blockchain 101 del GDG Tec CDMX" />
+  <p class="eyebrow">GDG TEC CDMX · BLOCKCHAIN 101</p>
+  <h1>Reclama tu NFT de asistencia</h1>
+  <p class="sub">Sin extensiones ni contraseñas: tu huella o Face ID crea una wallet en Stellar y nosotros pagamos las comisiones.</p>
+
+  <section id="view-login" class="card">
+    <label for="name">Tu nombre (opcional)</label>
+    <input id="name" autocomplete="name" placeholder="Ej. Ana López" maxlength="40" />
+    <button id="btn-create" class="primary">Crear mi wallet con passkey</button>
+    <button id="btn-login" class="ghost">Ya tengo wallet · Entrar</button>
+  </section>
+
+  <section id="view-wallet" class="card" hidden>
+    <p class="label">Tu wallet en Stellar</p>
+    <a id="addr-link" class="addr" target="_blank" rel="noopener"><span id="addr"></span> ↗</a>
+    <button id="btn-claim" class="primary">Reclamar mi NFT</button>
+    <div id="done" class="done" hidden>
+      <p class="label">Tu badge</p>
+      <p id="done-id" class="big"></p>
+      <p class="hint">Es soulbound: está ligado a tu wallet y nadie te lo puede quitar.</p>
+    </div>
+    <button id="btn-logout" class="ghost">Cerrar sesión</button>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <footer>
+    <p>Badges acuñados: <b id="total">–</b></p>
+    <p><a id="contract-link" target="_blank" rel="noopener">Ver contrato en stellar.expert ↗</a> · Stellar Testnet</p>
+  </footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
