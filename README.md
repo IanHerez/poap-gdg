@@ -21,7 +21,7 @@ Cada asistente acuña un **NFT de asistencia soulbound** (intransferible) en la 
 
 ## 🔐 Claim con passkey (sin Freighter)
 
-**https://poap-gdg-claim.vercel.app**: los asistentes crean una smart wallet con su huella o Face ID y reclaman el NFT; el relayer de OpenZeppelin paga la comisión. El código está en [`claim/`](claim/README.md) y el QR en `docs/qr-claim.svg`. La página de `docs/` con Freighter queda como plan B y como proyector (`?modo=proyector`).
+**https://poap-gdg-claim.vercel.app**: los asistentes crean una smart wallet con su huella o Face ID y reclaman el NFT; el relayer de OpenZeppelin paga la comisión. El código está en [`claim/`](claim/README.md) y el QR en `docs/qr-claim.svg`. Proyector en vivo: **https://poap-gdg-claim.vercel.app/proyector?modo=proyector** (también sirve como plan B con Freighter). Metadata on-chain: https://poap-gdg-claim.vercel.app/metadata.json.
 
 ```
 poap-gdg/

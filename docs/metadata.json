@@ -1,7 +1,7 @@
 {
   "name": "GDG Tec CDMX - Blockchain 101",
   "description": "Prueba de asistencia (POAP) al workshop Blockchain 101 del GDG en el Tecnológico de Monterrey, Campus Ciudad de México. Impartido por Manuel Flores e Ian Hernández (Clavely). Badge soulbound acuñado en Stellar Soroban testnet.",
-  "image": "https://TU_USUARIO.github.io/poap-gdg/badge.svg",
+  "image": "https://poap-gdg-claim.vercel.app/badge.svg",
   "attributes": [
     { "trait_type": "Evento", "value": "GDG Tec CDMX" },
     { "trait_type": "Workshop", "value": "Blockchain 101" },
