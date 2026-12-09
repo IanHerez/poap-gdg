@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Despliega el POAP a testnet.
 # Uso: ./scripts/deploy.sh [identidad] [uri_metadata] [max_supply]
-#   ./scripts/deploy.sh clavely https://TU_USUARIO.github.io/poap-gdg/metadata.json 0
+#   ./scripts/deploy.sh clavely https://poap-gdg-claim.vercel.app/metadata.json 0
 set -euo pipefail
 
 ID="${1:-clavely}"

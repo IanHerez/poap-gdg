@@ -1,119 +1,182 @@
-# 🎟️ POAP GDG Tec CDMX — NFT de asistencia en Stellar Soroban
+# POAP GDG Tec CDMX · Tu primer NFT en Stellar
 
-Workshop **Blockchain 101** · GDG Tecnológico de Monterrey CDMX
-Teoría: **Manuel Flores** · Práctica: **Ian Hernández (Clavely)**
+Material del workshop **Blockchain 101** del GDG Tecnológico de Monterrey CDMX.
+Teoría: Manuel Flores · Práctica: Ian Hernández ([@IanClavely](https://x.com/IanClavely))
 
-Cada asistente acuña un **NFT de asistencia soulbound** (intransferible) en la testnet de Stellar.
+En este repo está todo lo que usamos en el taller: un contrato inteligente en **Soroban** (Rust) que entrega un NFT de asistencia, la app para reclamarlo con tu huella y los comandos para que despliegues tu propia versión en la testnet de Stellar.
 
-## 🚀 Estado del despliegue (8 dic 2026)
+<table>
+<tr>
+<td align="center"><img src="docs/qr-claim.svg" width="200" alt="QR para reclamar el NFT"><br><b>Reclama tu NFT</b><br><a href="https://poap-gdg-claim.vercel.app">poap-gdg-claim.vercel.app</a></td>
+<td align="center"><img src="docs/qr-repo.svg" width="200" alt="QR de este repositorio"><br><b>Este repositorio</b><br><a href="https://github.com/IanHerez/poap-gdg">github.com/IanHerez/poap-gdg</a></td>
+</tr>
+</table>
 
-| | |
-|---|---|
-| Red | Stellar **Testnet** (protocolo 30) |
-| Contrato | `CCZHFUXQT5RLIFY664YA6BBNY6HDJOULJ45V3YTLMLPK3HJB53RQ4YWQ` |
-| Explorador | https://stellar.expert/explorer/testnet/contract/CCZHFUXQT5RLIFY664YA6BBNY6HDJOULJ45V3YTLMLPK3HJB53RQ4YWQ |
-| Admin (`clavely`) | `GBBNEGWTK47U5ESHJUH3S6QZRST7IGZPTPW5UQH3EWNA7QBKCGQKRCFU` |
-| Toolchain | Rust 1.100.1 · soroban-sdk 30 · stellar-cli 30.0.1 |
-| Tests | ✅ 19/19 unitarios · ✅ pruebas E2E en testnet |
-| Badges ya acuñados | #1 y #2 (cuentas de prueba) |
+## Elige tu nivel
 
-> La llave del admin vive en `~/.config/stellar/identity/clavely.toml`. No la subas a GitHub.
+| Nivel | Qué haces | Necesitas | Tiempo |
+|---|---|---|---|
+| [1 · Reclama tu NFT](#nivel-1--reclama-tu-nft) | Creas una wallet con tu huella y acuñas tu badge | Tu celular | 2 min |
+| [2 · Tu propio POAP](#nivel-2--despliega-tu-propio-poap) | Compilas y despliegas el contrato | Cuenta de GitHub y laptop | 25 min |
+| [3 · Retos](#nivel-3--retos) | Modificas el contrato y escribes tests | Haber hecho el nivel 2 | Para casa |
 
-## 🔐 Claim con passkey (sin Freighter)
+No necesitas saber programar para el nivel 1.
 
-**https://poap-gdg-claim.vercel.app**: los asistentes crean una smart wallet con su huella o Face ID y reclaman el NFT; el relayer de OpenZeppelin paga la comisión. El código está en [`claim/`](claim/README.md) y el QR en `docs/qr-claim.svg`. Proyector en vivo: **https://poap-gdg-claim.vercel.app/proyector?modo=proyector** (también sirve como plan B con Freighter). Metadata on-chain: https://poap-gdg-claim.vercel.app/metadata.json.
+---
+
+## Nivel 1 · Reclama tu NFT
+
+1. Escanea el QR de arriba o abre **[poap-gdg-claim.vercel.app](https://poap-gdg-claim.vercel.app)**.
+2. Escribe tu nombre y toca **Crear mi wallet con passkey**.
+3. Confirma con tu huella, Face ID o el PIN de tu dispositivo.
+4. Toca **Reclamar mi NFT** y confirma otra vez.
+5. Busca tu número en la pantalla del proyector.
+
+No instalas nada, no hay frase secreta y no pagas comisiones: un *relayer* las paga por ti.
+Si cambias de navegador, entra con **Ya tengo wallet · Entrar**.
+
+<details>
+<summary><b>¿Qué pasó cuando tocaste «Reclamar»?</b></summary>
+
+1. La app arma la llamada `mint(tu wallet)` al contrato.
+2. Un nodo RPC de Stellar la **simula** y dice qué firma hace falta.
+3. Tu **passkey** firma. La llave privada nunca sale de tu dispositivo.
+4. Nuestro servidor (`/api/send`) revisa que solo sea un `mint` de este contrato.
+5. El **relayer de OpenZeppelin** arma la transacción y paga la comisión.
+6. Tu smart wallet valida la firma y los **validadores** llegan a consenso.
+7. En unos 5 segundos queda escrita en el **ledger**: el badge es tuyo.
+8. El proyector lee el evento `mint` y muestra tu badge.
+
+Tu wallet es un contrato (empieza con `C…`) controlado por tu passkey. Puedes verla, junto con tu transacción, en [stellar.expert](https://stellar.expert/explorer/testnet).
+</details>
+
+<details>
+<summary><b>Alternativa con la extensión Freighter</b></summary>
+
+1. Instala [Freighter](https://www.freighter.app) en Chrome, Brave o Firefox y crea una wallet. Guarda tu frase secreta y no se la compartas a nadie.
+2. En Freighter: **Settings → Network → Testnet**. Es el error más común.
+3. Abre [poap-gdg-claim.vercel.app/proyector](https://poap-gdg-claim.vercel.app/proyector), toca **Conectar Freighter** y luego **Acuñar mi badge**.
+</details>
+
+---
+
+## Nivel 2 · Despliega tu propio POAP
+
+### 1. Abre un Codespace
+
+En esta página: botón verde **Code → Codespaces → Create codespace on main**.
+Se instalan Rust y `stellar-cli` solos (uno o dos minutos). Cuando la terminal diga `✅ Listo`, sigue.
+
+<details>
+<summary>¿Prefieres tu propia máquina?</summary>
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+rustup target add wasm32v1-none
+brew install stellar-cli        # o: cargo install --locked stellar-cli
+git clone https://github.com/IanHerez/poap-gdg && cd poap-gdg
+```
+En macOS también necesitas `xcode-select --install`.
+</details>
+
+### 2. Corre los tests
+
+```bash
+cargo test
+```
+Debes ver `19 passed`.
+
+### 3. Crea tu identidad, compila y despliega
+
+```bash
+# Tu identidad en testnet, con XLM de prueba de Friendbot
+stellar keys generate yo --network testnet --fund
+
+# Compila el contrato a WebAssembly
+stellar contract build
+
+# Despliega TU POAP (cambia el nombre y el símbolo)
+stellar contract deploy \
+  --wasm target/wasm32v1-none/release/poap_gdg.wasm \
+  --source-account yo --network testnet --alias mipoap \
+  -- \
+  --admin yo --name "POAP de Ana" --symbol "ANA" \
+  --uri "https://example.com/metadata.json" --max_supply 10
+```
+
+### 4. Acuña y consulta
+
+```bash
+stellar contract invoke --id mipoap --source-account yo --network testnet -- mint --to yo
+stellar contract invoke --id mipoap --source-account yo --network testnet -- total_supply
+stellar contract invoke --id mipoap --source-account yo --network testnet -- owner_of --token_id 1
+```
+
+Intenta acuñar dos veces. ¿Qué error sale? Búscalo en [`contracts/poap/src/lib.rs`](contracts/poap/src/lib.rs).
+
+También puedes acuñar en el POAP oficial del evento desde la terminal:
+
+```bash
+stellar contract invoke --id CCZHFUXQT5RLIFY664YA6BBNY6HDJOULJ45V3YTLMLPK3HJB53RQ4YWQ \
+  --source-account yo --network testnet -- mint --to yo
+```
+
+---
+
+## Nivel 3 · Retos
+
+Escribe un test para cada uno en [`contracts/poap/src/test.rs`](contracts/poap/src/test.rs) y corre `cargo test`.
+
+| Dificultad | Reto | Pista |
+|---|---|---|
+| Fácil | Cambia el nombre y el símbolo y despliega tu propio POAP | Nivel 2 |
+| Medio | Agrega `burn()` para destruir tu propio badge | `require_auth` del dueño y `remove` de `Owner` y `BadgeOf` |
+| Medio | Escribe un test que provoque el error `SoldOut` | Usa un `max_supply` pequeño |
+| Difícil | Que solo se pueda acuñar durante el evento | `env.ledger().timestamp()` |
+| Difícil | Pedir un código secreto dicho en voz alta | Guarda su hash con `env.crypto().sha256(...)` |
+
+---
+
+## El contrato en un minuto
+
+Archivo: [`contracts/poap/src/lib.rs`](contracts/poap/src/lib.rs), unas 200 líneas comentadas en español.
+
+| Función | Quién la llama | Qué hace |
+|---|---|---|
+| `__constructor(admin, name, symbol, uri, max_supply)` | Al desplegar | Configura el POAP (`max_supply = 0` es ilimitado) |
+| `mint(to)` | El asistente, con su firma | Acuña su badge. Uno por dirección |
+| `airdrop(to)` | El admin | Regala un badge a quien no pudo acuñar |
+| `set_open(bool)`, `set_uri(uri)` | El admin | Abre o cierra el mint, cambia la metadata |
+| `owner_of`, `badge_of`, `balance`, `token_uri`, `total_supply`, `name`, `symbol` | Cualquiera | Lecturas gratuitas |
+
+- **Errores:** `#1 AlreadyMinted` · `#2 MintClosed` · `#3 SoldOut` · `#4 TokenNotFound`
+- **Evento:** `["mint", to] → { token_id }`
+- **Soulbound:** no existe `transfer`. El badge queda ligado a quien asistió.
+
+Contrato del evento en testnet: [`CCZHFUXQ…4YWQ`](https://stellar.expert/explorer/testnet/contract/CCZHFUXQT5RLIFY664YA6BBNY6HDJOULJ45V3YTLMLPK3HJB53RQ4YWQ)
+
+## Qué hay en este repo
 
 ```
 poap-gdg/
-├── contracts/poap/src/lib.rs   ← el contrato (comentado para enseñar)
-├── contracts/poap/src/test.rs  ← tests
-├── docs/                       ← página para acuñar + modo proyector
-├── scripts/deploy.sh           ← despliegue a testnet
-├── scripts/admin.sh            ← airdrop / cerrar mint / contar
-├── .devcontainer/              ← GitHub Codespaces listo para usar
-└── GUIA_ASISTENTES.md          ← paso a paso para el público
+├── contracts/poap/      El contrato en Rust y sus 19 tests
+├── claim/               App web para reclamar con passkey (Vite + TypeScript, en Vercel)
+│   ├── src/             Wallet con passkey y llamada a mint
+│   ├── api/             Servidor que patrocina la comisión vía el relayer
+│   └── public/proyector Pantalla en vivo con los badges acuñados
+├── docs/                Página alternativa con Freighter y los códigos QR
+├── scripts/             Despliegue y comandos del admin
+├── .devcontainer/       Configuración del Codespace
+└── PRESENTADOR.md       Notas para quien da el taller
 ```
 
-## El contrato en 30 segundos
+Detalles técnicos de la app de reclamo en [`claim/README.md`](claim/README.md).
 
-| Función | Quién | Qué hace |
-|---|---|---|
-| `__constructor(admin, name, symbol, uri, max_supply)` | al desplegar | Configura el POAP (`max_supply = 0` → ilimitado) |
-| `mint(to)` | el asistente (firma) | Acuña su badge. Máximo 1 por dirección |
-| `airdrop(to)` | admin | Regala un badge (ej. alguien sin laptop) |
-| `set_open(bool)` | admin | Abre/cierra el mint |
-| `set_uri(uri)` | admin | Cambia la URL de la metadata |
-| `owner_of(id)`, `badge_of(addr)`, `balance(addr)`, `token_uri(id)`, `total_supply()`, `name()`, `symbol()` | cualquiera | Lecturas gratuitas |
+## Para seguir aprendiendo
 
-Errores: `1 AlreadyMinted` · `2 MintClosed` · `3 SoldOut` · `4 TokenNotFound`
-Evento: `["mint", to] → { token_id }`
+- [developers.stellar.org](https://developers.stellar.org/docs/build/smart-contracts/getting-started): guías de Soroban
+- [lab.stellar.org](https://lab.stellar.org): crea cuentas e invoca contratos desde el navegador
+- [stellar.expert](https://stellar.expert/explorer/testnet): explorador de bloques
+- [OpenZeppelin Stellar Contracts](https://developers.stellar.org/docs/tools/openzeppelin-contracts): tokens y NFTs auditados para producción
 
----
-
-## ✅ Checklist para hoy en la noche
-
-### 1. Instalar herramientas en tu Mac
-```bash
-xcode-select --install                     # linker que necesita Rust
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-source "$HOME/.cargo/env"
-rustup target add wasm32v1-none
-brew install stellar-cli                   # o: cargo install --locked stellar-cli
-```
-
-### 2. Correr los tests
-```bash
-cd poap-gdg
-cargo test
-```
-> El código se escribió para `soroban-sdk 30`. Si testnet ya está en otro protocolo, ajusta la versión en `Cargo.toml` (la versión mayor del SDK = la versión del protocolo; puedes verla en https://lab.stellar.org).
-
-### 3. Subir a GitHub y activar Pages
-1. Crea el repo `poap-gdg` (público) y haz push.
-2. Settings → Pages → Deploy from branch → `main` / carpeta `/docs`.
-3. Edita `docs/metadata.json` → cambia `TU_USUARIO` en `image`.
-
-### 4. Desplegar el contrato
-```bash
-./scripts/deploy.sh clavely https://TU_USUARIO.github.io/poap-gdg/metadata.json 0
-```
-Copia el `CONTRACT_ID` a `docs/config.js`, haz commit y push.
-
-### 5. Probar todo de punta a punta
-- [ ] Abre la página de Pages, conecta Freighter en **Testnet** y acuña un badge con una cuenta nueva.
-- [ ] Abre `.../?modo=proyector` y confirma que el badge aparece solo.
-- [ ] Intenta acuñar dos veces → debe decir "Ya tienes tu badge".
-- [ ] `./scripts/admin.sh airdrop G...` con otra cuenta.
-- [ ] **Abre un Codespace desde cero** y cronometra cuánto tarda `setup.sh`. Si tarda mucho, activa *Prebuilds* (Settings → Codespaces).
-- [ ] Genera un QR con la URL de Pages para la diapositiva.
-
-### Plan B
-- Si falla el wifi del Tec, usa tu hotspot para la demo en vivo y ten grabado un video de 1 min del flujo completo.
-- Si Freighter le falla a alguien, usa `./scripts/admin.sh airdrop <su dirección G...>`.
-- Si se cae la página, los asistentes del nivel 2 pueden acuñar desde la CLI (ver guía).
-
----
-
-## 🗓️ Guion sugerido (~70 min)
-
-| Min | Bloque | Qué decir / hacer |
-|---|---|---|
-| 0–5 | Puente | "Manuel nos contó *por qué* existe blockchain; ahora vamos a escribir en una." |
-| 5–15 | Wallet | Freighter → Testnet → copiar dirección → explicar llave pública vs privada |
-| 15–25 | **Momento wow** | QR → todos acuñan → proyector con `?modo=proyector` mostrando los badges en vivo |
-| 25–40 | El código | Recorrer `lib.rs`: constructor, `require_auth`, storage, errores, evento, TTL. Abrir la tx en stellar.expert |
-| 40–60 | Manos al código | Codespace → `cargo test` → modificar → desplegar **su propio** POAP |
-| 60–70 | Cierre | Q&A, retos para casa, recursos |
-
-### Retos para el nivel 2/3
-1. 🟢 Cambia el nombre y símbolo y despliega tu propio POAP.
-2. 🟡 Agrega `burn(owner)` para que alguien pueda destruir su badge (pista: `require_auth` + `remove`).
-3. 🟡 Agrega un `max_supply` y prueba el error `SoldOut` en un test.
-4. 🔴 Agrega una ventana de tiempo: solo se puede acuñar entre dos timestamps (`env.ledger().timestamp()`).
-5. 🔴 Agrega un "código secreto" que se dice en voz alta: guarda su hash con `env.crypto().sha256(...)` y verifícalo en `mint`.
-
-### Recursos
-- Docs: https://developers.stellar.org/docs/build/smart-contracts/getting-started
-- Stellar Lab: https://lab.stellar.org
-- Explorador: https://stellar.expert/explorer/testnet
-- OpenZeppelin Stellar Contracts (NFT, tokens auditados): https://developers.stellar.org/docs/tools/openzeppelin-contracts
+¿Dudas o construiste algo? Escríbeme en X o Instagram: **@IanClavely**.
