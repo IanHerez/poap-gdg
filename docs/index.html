@@ -62,8 +62,10 @@
   <p class="addr" style="margin-top:24px">Contrato: <a id="contractLink" target="_blank"></a></p>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@17.5.0/dist/stellar-sdk.min.js"></script>
 <script type="module">
-import * as S from "https://esm.sh/@stellar/stellar-sdk@17.5.0";
+// SDK cargado como script clásico (UMD): la versión de esm.sh falla con bignumber.js
+const S = window.StellarSdk;
 import * as Freighter from "https://esm.sh/@stellar/freighter-api@6.0.1";
 import { CONTRACT_ID, RPC_URL, NETWORK_PASSPHRASE, FRIENDBOT_URL, EXPLORER } from "./config.js";
 

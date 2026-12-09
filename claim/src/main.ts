@@ -1,3 +1,4 @@
+import "./polyfills.js";
 import { SmartAccountKit, IndexedDBStorage } from "smart-account-kit";
 import { scValToNative, rpc } from "@stellar/stellar-sdk";
 import {
