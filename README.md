@@ -17,8 +17,8 @@ En este repo está todo lo que usamos en el taller: una **smart wallet post-cuá
 | Nivel | Qué haces | Necesitas | Tiempo |
 |---|---|---|---|
 | [1 · Reclama tu NFT](#nivel-1--reclama-tu-nft) | Creas una wallet con tu huella y acuñas tu badge | Tu celular | 2 min |
-| [2 · Wallet post-cuántica](#nivel-2--tu-wallet-post-cuántica) | Creas una wallet con firma ML-DSA y acuñas con ella | Laptop con Node y Rust | 15 min |
-| [3 · Retos](#nivel-3--retos) | Ideas para el hackathon | Ganas de construir | Para el hackathon |
+| [2 · Wallet post-cuántica](#nivel-2--tu-wallet-post-cuántica) | Creas una wallet con firma ML-DSA y acuñas con ella | Laptop con Node (macOS o Windows) | 10 min |
+| [3 · Retos](#nivel-3--retos) | Modificas los contratos en Rust | Rust y `stellar-cli` | Para el hackathon |
 
 No necesitas saber programar para el nivel 1.
 
@@ -64,41 +64,89 @@ Tu wallet es un contrato (empieza con `C…`) controlado por tu passkey. Puedes 
 
 Una smart wallet en Stellar controlada por una llave **ML-DSA-44** (FIPS 204), un esquema de firma diseñado para resistir computadoras cuánticas. La red la verifica de forma nativa desde el protocolo 30 ([CAP-0087](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md)). Con ella acuñas el POAP del evento.
 
-### 1. Prepara tu máquina
+**Solo necesitas Node 22 o superior.** El contrato de la wallet ya está instalado en testnet, así que no hace falta Rust para este nivel.
 
-Necesitas Node 22+, Rust y `stellar-cli`:
+### 1. Instala Node y descarga el repo
 
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-rustup target add wasm32v1-none
-brew install stellar-cli        # o: cargo install --locked stellar-cli
-git clone https://github.com/IanHerez/poap-gdg && cd poap-gdg
-```
-En macOS también necesitas `xcode-select --install`. Si prefieres no instalar nada, abre un Codespace (botón verde **Code → Codespaces**): ya trae Rust, `stellar-cli` y Node.
+<table>
+<tr><th width="50%">macOS</th><th width="50%">Windows</th></tr>
+<tr valign="top"><td>
 
-### 2. Crea tu llave y despliega la wallet
+Abre **Terminal** (⌘ + Espacio, escribe «Terminal»).
+
+Instala Node desde [nodejs.org](https://nodejs.org) (botón **LTS**, el `.pkg`) o con Homebrew:
 
 ```bash
-stellar keys generate yo --network testnet --fund   # cuenta que paga el despliegue
-cd pq && npm install && npm run keygen && cd ..     # llave ML-DSA-44 en pq/.llave-pq.json
-./scripts/deploy-pq.sh yo                           # despliega tu wallet (contrato C...)
+brew install node
 ```
 
-### 3. Acuña con firma post-cuántica
+Descarga el repo:
 
 ```bash
-cd pq && npm run mint
+git clone https://github.com/IanHerez/poap-gdg
+cd poap-gdg/pq
+```
+
+Si macOS te pide instalar las *Command Line Tools* al usar `git`, acepta y repite el comando.
+
+</td><td>
+
+Abre **PowerShell** (tecla Windows, escribe «PowerShell»).
+
+Instala Node desde [nodejs.org](https://nodejs.org) (botón **LTS**, el `.msi`) o con winget:
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+```
+
+Cierra y vuelve a abrir PowerShell. Descarga el repo:
+
+```powershell
+git clone https://github.com/IanHerez/poap-gdg
+cd poap-gdg\pq
+```
+
+¿No tienes `git`? Usa **Code → Download ZIP** en GitHub, descomprímelo y entra a la carpeta `pq` con `cd`.
+
+</td></tr>
+</table>
+
+Comprueba que quedó instalado con `node -v`: debe decir `v22` o más.
+
+> **Windows:** si PowerShell dice que «la ejecución de scripts está deshabilitada» al usar `npm`, corre una vez
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y confirma con `S`.
+
+### 2. Crea tu llave, despliega tu wallet y acuña
+
+Los mismos comandos en macOS y Windows, dentro de la carpeta `pq`:
+
+```bash
+npm install          # descarga las librerías (una sola vez)
+npm run keygen       # crea tu llave ML-DSA-44 en pq/.llave-pq.json
+npm run deploy       # despliega tu smart wallet (contrato C...) en testnet
+npm run mint         # acuña tu badge firmando con ML-DSA-44
 ```
 
 Verás algo así:
 
 ```
+Wallet post-cuántica: CAEI5XR4…UVIV
 Firma ML-DSA-44: 2420 bytes (Ed25519 usa 64) en 8 ms
-Instrucciones de CPU (incluye verificar ML-DSA): 2,872,524
-Badge #7 acuñado con firma post-cuántica.
+Instrucciones de CPU (incluye verificar ML-DSA): 2,872,879
+Badge #12 acuñado con firma post-cuántica.
 ```
 
-Prueba también `ALTERAR_FIRMA=1 npm run mint` con una wallet nueva: la red rechaza la firma con `Error(Auth, InvalidAction)`.
+### 3. Intenta engañar a la red
+
+Crea otra wallet y manda una firma con un byte alterado:
+
+```bash
+npm run keygen -- --force
+npm run deploy
+npm run mint -- --alterar
+```
+
+La red la rechaza: `__check_auth` responde `Error(Auth, InvalidAction)`.
 
 | | Ed25519 | ML-DSA-44 |
 |---|---|---|
@@ -106,6 +154,19 @@ Prueba también `ALTERAR_FIRMA=1 npm run mint` con una wallet nueva: la red rech
 | Firma | 64 bytes | 2,420 bytes |
 
 El contrato está en [`contracts/pq-account/src/lib.rs`](contracts/pq-account/src/lib.rs): guarda tu llave pública y su `__check_auth` llama a `env.crypto().ml_dsa_44_verify(...)`. Tu llave privada nunca sale de `pq/.llave-pq.json`, que no se sube a git.
+
+<details>
+<summary><b>Problemas comunes</b></summary>
+
+| Mensaje | Solución |
+|---|---|
+| `npm: command not found` / `npm no se reconoce` | Node no quedó en el PATH: cierra y abre la terminal, o reinstala desde nodejs.org |
+| `Ya existe pq/.llave-pq.json` | Ya tienes llave. Para una nueva: `npm run keygen -- --force` |
+| `Esta wallet ya tiene su badge` | Es un POAP por dirección. Crea otra wallet: `npm run keygen -- --force` y `npm run deploy` |
+| `Friendbot no respondió` | El faucet de testnet está saturado: espera unos segundos y repite |
+| `Cannot find package` | Te faltó `npm install` dentro de la carpeta `pq` |
+
+</details>
 
 ---
 
@@ -120,6 +181,39 @@ El contrato está en [`contracts/pq-account/src/lib.rs`](contracts/pq-account/sr
 | Track Tangem | Reglas entre un agente de IA y la firma con la tarjeta | Construye sobre el MCP de Tangem: `mcp.tangem.org/mcp` |
 
 Escribe tests en `contracts/*/src/test.rs` y corre `cargo test`.
+
+### Herramientas para los retos
+
+<table>
+<tr><th width="50%">macOS</th><th width="50%">Windows</th></tr>
+<tr valign="top"><td>
+
+```bash
+xcode-select --install
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+rustup target add wasm32v1-none
+brew install stellar-cli
+```
+
+</td><td>
+
+1. Instala [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) con **Desarrollo para el escritorio con C++**.
+2. Descarga y corre [rustup-init.exe](https://rustup.rs).
+3. En una PowerShell nueva:
+
+```powershell
+rustup target add wasm32v1-none
+winget install --id Stellar.StellarCLI
+```
+
+¿Prefieres Linux? `wsl --install` y sigue los pasos de macOS sin `xcode-select` ni `brew` (usa `cargo install --locked stellar-cli`).
+
+</td></tr>
+</table>
+
+Prueba que todo funciona con `cargo test` en la raíz del repo y `stellar --version`.
+
+Para desplegar tu propia versión de la wallet: `stellar contract build --package pq-account` y despliega `target/wasm32v1-none/release/pq_account.wasm` con `stellar contract deploy`.
 
 ---
 
@@ -147,14 +241,13 @@ Contrato del evento en testnet: [`CCZHFUXQ…4YWQ`](https://stellar.expert/explo
 poap-gdg/
 ├── contracts/poap/      El contrato del POAP en Rust y sus 19 tests
 ├── contracts/pq-account/ Smart wallet post-cuántica (ML-DSA-44) y sus tests
-├── pq/                  Scripts para crear la llave ML-DSA y firmar con ella
+├── pq/                  Scripts de Node: crear la llave ML-DSA, desplegar la wallet y acuñar
 ├── claim/               App web para reclamar con passkey (Vite + TypeScript, en Vercel)
 │   ├── src/             Wallet con passkey y llamada a mint
 │   ├── api/             Servidor que patrocina la comisión vía el relayer
 │   └── public/proyector Pantalla en vivo con los badges acuñados
 ├── docs/                Página alternativa con Freighter y los códigos QR
 ├── scripts/             Despliegue y comandos del admin
-├── .devcontainer/       Configuración del Codespace
 └── PRESENTADOR.md       Notas para quien da el taller
 ```
 

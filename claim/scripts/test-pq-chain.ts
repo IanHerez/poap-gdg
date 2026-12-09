@@ -6,7 +6,7 @@ import { pqWalletMint } from "../src/charla/pq-chain.ts";
 const keys = ml_dsa44.keygen(crypto.getRandomValues(new Uint8Array(32)));
 const tamper = process.argv.includes("--tamper");
 try {
-  const r = await pqWalletMint(keys, (m, d) => console.log("·", m, d ? JSON.stringify(d) : ""), { tamper });
+  const r = await pqWalletMint(keys, (st, m, d) => console.log(`· [${st}]`, m, d ? JSON.stringify(d) : ""), { tamper });
   console.log(tamper ? "FALLA: la firma alterada fue aceptada" : "OK", r);
   if (tamper) process.exit(1);
 } catch (e) {

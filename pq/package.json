@@ -5,6 +5,7 @@
   "description": "Firma transacciones de Stellar con ML-DSA (post-cuántica) a través de una smart wallet en Soroban",
   "scripts": {
     "keygen": "node keygen.mjs",
+    "deploy": "node deploy.mjs",
     "vectors": "node vectors.mjs",
     "mint": "node mint.mjs"
   },

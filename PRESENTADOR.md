@@ -84,18 +84,18 @@ URL: **https://poap-gdg-claim.vercel.app/charla** · navega con ↑ ↓ / espaci
 
 | # | Sección | Qué haces en vivo |
 |---|---|---|
-| 1–3 | Portada, quién soy, generaciones | — |
-| 4–6 | Smart wallets, firmantes, Tangem + MCP | Mención del track Tangem (`mcp.tangem.org/mcp`) |
+| 1–3 | Portada, quién soy, generaciones (con logos) | — |
+| 4–6 | Smart wallets, firmantes (tarjeta Tangem animada), agentes + MCP | Mención del track Tangem (`mcp.tangem.org/mcp`) |
 | 7 | NFT de recuerdo | Deja el QR; el contador se actualiza solo |
-| 8 | Qué es una firma | Firmar con Ed25519 → «Cambiar una letra» → ✗ |
-| 9 | Hash | Cambia una letra de "Hola GDG" |
-| 10 | Curva elíptica | — |
-| 11 | Romper RSA | 64 bits (instantáneo) → 96 bits (~3 s). Lee las estimaciones de 2048 bits |
-| 12 | ECDSA con k repetido (PS3) | Botón 1 → botón 2: llave robada |
-| 13–14 | Shor, tamaños | — |
-| 15 | ML-DSA en el navegador | Crear llave → firmar → alterar un byte |
-| 16 | Wallet PQ on-chain | «Desplegar mi wallet y acuñar» (~20 s), luego «firma alterada» → rechazada |
-| 17 | Cierre | QRs |
+| 8 | Qué es una firma | «Firmar» (mensaje → huella → firma → ✓) → «Cambiar una letra» → ✗ |
+| 9 | Curva elíptica | «Módulo 97» → «Calcular k · G» → «Adivinar k a ciegas» |
+| 10 | Romper RSA | 64 bits (instantáneo) → 96 bits (~3 s). Lee la gráfica hasta 2048 bits |
+| 11 | ECDSA con k repetido (PS3) | Botón 1 → botón 2: llave robada |
+| 12–13 | Shor, tamaños | — |
+| 14 | ML-DSA en el navegador | Crear llave → firmar → alterar un bit |
+| 15 | Wallet PQ on-chain | «Desplegar mi wallet y acuñar» (~20 s), luego «firma alterada» → rechazada. Muestra la wallet guardada: ver y exportar la llave |
+| 16 | Cierre | QRs |
 
-Cada clic en la sección 16 crea una wallet nueva y acuña un badge en el POAP del evento (cuenta en el contador).
+Cada clic en la sección 15 crea una wallet nueva y acuña un badge en el POAP del evento (cuenta en el contador).
+La llave exportada (`.llave-pq.json`) se copia a `pq/` y funciona con `npm run mint`.
 Prueba E2E desde terminal: `cd claim && node --experimental-strip-types scripts/test-pq-chain.ts [--tamper]`.

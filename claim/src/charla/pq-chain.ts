@@ -12,7 +12,8 @@ import { NETWORK_PASSPHRASE, POAP_CONTRACT_ID, PQ_ACCOUNT_WASM_HASH, RPC_URL } f
 const server = new rpc.Server(RPC_URL);
 const hexToBytes = (h: string) => Uint8Array.from(h.match(/../g)!.map((b) => parseInt(b, 16)));
 
-export type Step = (msg: string, data?: Record<string, string | number>) => void;
+/** stage: 0 comisión · 1 despliegue · 2 simulación · 3 firma ML-DSA · 4 validadores · 5 badge */
+export type Step = (stage: number, msg: string, data?: Record<string, string | number>) => void;
 
 async function submit(tx: Transaction, payer: Keypair) {
   const sim = await server.simulateTransaction(tx);
@@ -37,12 +38,12 @@ export async function pqWalletMint(
 ) {
   // 1. Quién paga la comisión
   const payer = Keypair.random();
-  step("Pidiendo XLM de prueba a Friendbot para pagar comisiones…");
+  step(0, "Pidiendo XLM de prueba a Friendbot para pagar comisiones…");
   const fb = await fetch(`https://friendbot.stellar.org/?addr=${payer.publicKey()}`);
   if (!fb.ok) throw new Error("Friendbot no respondió");
 
   // 2. Desplegar la wallet con tu llave pública ML-DSA-44
-  step("Desplegando tu smart wallet post-cuántica…");
+  step(1, "Desplegando tu smart wallet post-cuántica…");
   const deployTx = (await builder(payer))
     .addOperation(Operation.createCustomContract({
       address: new Address(payer.publicKey()),
@@ -53,10 +54,10 @@ export async function pqWalletMint(
     .build();
   const deployed = await submit(deployTx, payer);
   const wallet = Address.fromScVal(deployed.value!).toString();
-  step("Wallet desplegada", { wallet, tx: deployed.hash });
+  step(1, "Wallet desplegada", { wallet, tx: deployed.hash, feePayer: payer.secret() });
 
   // 3. Acuñar el POAP: la autorización la firma ML-DSA-44
-  step("Simulando POAP.mint(tu wallet)…");
+  step(2, "Simulando POAP.mint(tu wallet)…");
   const call = new Contract(POAP_CONTRACT_ID).call("mint", new Address(wallet).toScVal());
   const draft = (await builder(payer)).addOperation(call).build();
   const sim = await server.simulateTransaction(draft);
@@ -68,15 +69,15 @@ export async function pqWalletMint(
       const t0 = performance.now();
       const sig = ml_dsa44.sign(payload, keys.secretKey);
       if (opts.tamper) sig[100] ^= 0xff;
-      step("Autorización firmada con ML-DSA-44", { bytes: sig.length, ms: Math.round(performance.now() - t0) });
+      step(3, "Autorización firmada con ML-DSA-44", { bytes: sig.length, ms: Math.round(performance.now() - t0) });
       return { signatureScVal: xdr.ScVal.scvBytes(Buffer.from(sig)) };
     }, sequence + 100, NETWORK_PASSPHRASE)));
 
-  step("Enviando a la red: los validadores ejecutan __check_auth…");
+  step(4, "Enviando a la red: los validadores ejecutan __check_auth…");
   const hostFn = (draft.operations[0] as unknown as { func: xdr.HostFunction }).func;
   const signed = (await builder(payer)).addOperation(Operation.invokeHostFunction({ func: hostFn, auth })).build();
   const minted = await submit(signed, payer);
   const tokenId = Number(scValToNative(minted.value!));
-  step("Badge acuñado con firma post-cuántica", { tokenId, tx: minted.hash, cpu: minted.cpu });
+  step(5, "Badge acuñado con firma post-cuántica", { tokenId, tx: minted.hash, cpu: minted.cpu });
   return { wallet, tokenId, tx: minted.hash, cpu: minted.cpu };
 }

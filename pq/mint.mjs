@@ -1,7 +1,8 @@
 // Acuña el POAP del evento hacia tu smart wallet post-cuántica.
 // La autorización la firma tu llave ML-DSA-44; una cuenta G de Friendbot paga la comisión.
 //
-//   npm run mint -- <dirección C... de tu wallet>   (por defecto, el alias pqwallet)
+//   npm run mint                        (usa la wallet que guardó npm run deploy)
+//   npm run mint -- <dirección C...>    (o cualquier otra wallet tuya)
 import { ml_dsa44 } from "@noble/post-quantum/ml-dsa.js";
 import {
   Address, Contract, Keypair, Networks, Operation, TransactionBuilder,
@@ -21,7 +22,9 @@ const key = JSON.parse(readFileSync(keyFile, "utf8"));
 const { secretKey } = ml_dsa44.keygen(Buffer.from(key.seed, "hex"));
 
 // 2. Tu wallet (contrato C...)
-const wallet = process.argv[2]
+const args = process.argv.slice(2);
+const alterar = args.includes("--alterar") || !!process.env.ALTERAR_FIRMA;
+const wallet = args.find((a) => a.startsWith("C")) ?? key.wallet
   ?? execSync("stellar contract alias show pqwallet --network testnet", { encoding: "utf8" }).trim();
 
 // 3. Quién paga la comisión: una cuenta G de prueba (no es tu identidad, solo paga el fee)
@@ -43,7 +46,7 @@ const build = async (op) =>
 const draft = await build(call);
 const sim1 = await server.simulateTransaction(draft);
 if (!rpc.Api.isSimulationSuccess(sim1)) {
-  if (/Error\(Contract, #1\)/.test(sim1.error)) throw new Error("Esta wallet ya tiene su badge (un POAP por dirección). Crea otra con npm run keygen -- --force y ./scripts/deploy-pq.sh");
+  if (/Error\(Contract, #1\)/.test(sim1.error)) throw new Error("Esta wallet ya tiene su badge (un POAP por dirección). Crea otra con: npm run keygen -- --force && npm run deploy");
   throw new Error(sim1.error);
 }
 
@@ -53,7 +56,7 @@ const t0 = performance.now();
 const auth = await Promise.all(sim1.result.auth.map((entry) =>
   authorizeEntry(entry, async (_preimage, payload) => {
     const sig = ml_dsa44.sign(payload, secretKey);
-    if (process.env.ALTERAR_FIRMA) sig[100] ^= 0xff; // demo: una firma alterada debe ser rechazada
+    if (alterar) sig[100] ^= 0xff; // demo: una firma alterada debe ser rechazada
     console.log(`Firma ML-DSA-44: ${sig.length} bytes (Ed25519 usa 64) en ${(performance.now() - t0).toFixed(0)} ms`);
     return { signatureScVal: xdr.ScVal.scvBytes(Buffer.from(sig)) };
   }, sequence + 100, PASSPHRASE)));
@@ -62,7 +65,14 @@ const auth = await Promise.all(sim1.result.auth.map((entry) =>
 const hostFn = draft.operations[0].func;
 const signed = await build(Operation.invokeHostFunction({ func: hostFn, auth }));
 const sim2 = await server.simulateTransaction(signed);
-if (!rpc.Api.isSimulationSuccess(sim2)) throw new Error(sim2.error);
+if (!rpc.Api.isSimulationSuccess(sim2)) {
+  if (/Error\(Auth, InvalidAction\)/.test(sim2.error)) {
+    console.log("\n✗ La red rechazó la firma: __check_auth respondió Error(Auth, InvalidAction).");
+    console.log(alterar ? "  Es lo esperado: alteraste un byte de la firma ML-DSA." : "  ¿La llave de pq/.llave-pq.json es la misma con la que desplegaste la wallet?");
+    process.exit(alterar ? 0 : 1);
+  }
+  throw new Error(sim2.error);
+}
 const cpu = sim2.transactionData.build().resources.instructions;
 console.log(`Instrucciones de CPU (incluye verificar ML-DSA): ${Number(cpu).toLocaleString("es-MX")}`);
 

@@ -13,7 +13,4 @@ const { publicKey } = ml_dsa44.keygen(seed);
 const hex = (b) => Buffer.from(b).toString("hex");
 writeFileSync(file, JSON.stringify({ scheme: "ML-DSA-44", seed: hex(seed), publicKey: hex(publicKey) }, null, 2));
 console.log(`Llave ML-DSA-44 creada. Pública: ${publicKey.length} bytes (la de Ed25519 mide 32).`);
-console.log(`\nDespliega tu wallet post-cuántica:\n`);
-console.log(`stellar contract deploy --wasm target/wasm32v1-none/release/pq_account.wasm \\
-  --source-account yo --network testnet --alias pqwallet -- \\
-  --public_key ${hex(publicKey).slice(0, 24)}…   # el script deploy.sh pasa la llave completa`);
+console.log("\nSiguiente paso: npm run deploy");
