@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>POAP · GDG Tec CDMX · Blockchain 101</title>
+  <style>
+    :root { --bg:#0b1020; --card:#131a33; --txt:#e2e8f0; --mut:#94a3b8; --acc:#6366f1; --ok:#22c55e; --err:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--txt); }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 2rem; margin: 0 0 4px; }
+    .sub { color: var(--mut); margin: 0 0 28px; }
+    .hero { display:grid; grid-template-columns: 220px 1fr; gap: 28px; align-items:center; background:var(--card); border-radius:20px; padding:24px; }
+    .hero img { width:100%; border-radius:50%; }
+    button { font: inherit; font-weight:600; padding: 12px 22px; border-radius: 12px; border: 0; cursor:pointer; background: var(--acc); color: white; }
+    button:disabled { opacity:.5; cursor: wait; }
+    button.sec { background: transparent; border: 1px solid #334155; color: var(--txt); }
+    .row { display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
+    .status { margin-top:16px; min-height:1.5em; color: var(--mut); word-break: break-word; }
+    .status.ok { color: var(--ok); } .status.err { color: var(--err); }
+    .addr { font-family: ui-monospace, monospace; font-size:.9rem; color: var(--mut); }
+    a { color: #a5b4fc; }
+    .counter { font-size: 1.1rem; margin: 36px 0 12px; }
+    .counter b { font-size: 2rem; color: white; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .tile { background: var(--card); border-radius: 14px; padding: 12px; text-align:center; animation: pop .4s ease; }
+    .tile.me { outline: 2px solid var(--ok); }
+    .tile .id { font-weight:700; font-size:1.2rem; }
+    @keyframes pop { from { transform: scale(.8); opacity:0 } to { transform:none; opacity:1 } }
+    /* Modo proyector: ?modo=proyector */
+    body.proyector .hero, body.proyector .sub { display:none; }
+    body.proyector h1 { font-size: 3rem; text-align:center; }
+    body.proyector .counter { text-align:center; font-size: 2rem; }
+    body.proyector .counter b { font-size: 5rem; display:block; }
+    body.proyector main { max-width: 1400px; }
+    @media (max-width: 640px) { .hero { grid-template-columns: 1fr; text-align:center; } .hero img { width: 160px; margin: 0 auto; } .row { justify-content:center; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>🎟️ POAP · Blockchain 101</h1>
+  <p class="sub">GDG · Tecnológico de Monterrey CDMX · NFT de asistencia en Stellar Soroban (testnet)</p>
+
+  <section class="hero">
+    <img src="badge.svg" alt="Badge del workshop" />
+    <div>
+      <p>1. Instala <a href="https://www.freighter.app" target="_blank">Freighter</a> y cámbialo a <b>Testnet</b>.<br/>
+         2. Conecta tu wallet.<br/>
+         3. Acuña tu badge: es tuyo, está en la blockchain y nadie te lo puede quitar.</p>
+      <div class="row">
+        <button id="btnConnect">Conectar Freighter</button>
+        <button id="btnMint" disabled>Acuñar mi badge</button>
+      </div>
+      <div id="who" class="addr"></div>
+      <div id="status" class="status"></div>
+    </div>
+  </section>
+
+  <div class="counter">Badges acuñados: <b id="total">–</b></div>
+  <div id="grid" class="grid"></div>
+  <p class="addr" style="margin-top:24px">Contrato: <a id="contractLink" target="_blank"></a></p>
+</main>
+
+<script type="module">
+import * as S from "https://esm.sh/@stellar/stellar-sdk@17.5.0";
+import * as Freighter from "https://esm.sh/@stellar/freighter-api@6.0.1";
+import { CONTRACT_ID, RPC_URL, NETWORK_PASSPHRASE, FRIENDBOT_URL, EXPLORER } from "./config.js";
+
+const server = new S.rpc.Server(RPC_URL);
+const contract = new S.Contract(CONTRACT_ID);
+const $ = (id) => document.getElementById(id);
+const short = (a) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+let me = null;
+const shown = new Set();
+
+if (new URLSearchParams(location.search).get("modo") === "proyector") document.body.classList.add("proyector");
+$("contractLink").textContent = CONTRACT_ID;
+$("contractLink").href = `${EXPLORER}/contract/${CONTRACT_ID}`;
+
+function status(msg, kind = "") { const el = $("status"); el.className = `status ${kind}`; el.innerHTML = msg; }
+
+const ERRORS = {
+  1: "Ya tienes tu badge 🙌 (solo uno por persona).",
+  2: "El mint ya está cerrado.",
+  3: "Se acabaron los badges.",
+  4: "Ese badge no existe.",
+};
+function explain(e) {
+  const m = String(e?.message ?? e).match(/Error\(Contract, #(\d+)\)/);
+  return m ? ERRORS[m[1]] ?? `Error del contrato #${m[1]}` : String(e?.message ?? e);
+}
+
+// ---------- Lecturas: simulación, sin firmar ni pagar ----------
+const READER = new S.Account(S.Keypair.random().publicKey(), "0");
+async function read(method, ...args) {
+  const tx = new S.TransactionBuilder(READER, { fee: S.BASE_FEE, networkPassphrase: NETWORK_PASSPHRASE })
+    .addOperation(contract.call(method, ...args)).setTimeout(30).build();
+  const sim = await server.simulateTransaction(tx);
+  if (!S.rpc.Api.isSimulationSuccess(sim)) throw new Error(sim.error);
+  return S.scValToNative(sim.result.retval);
+}
+
+async function refresh() {
+  try {
+    const total = await read("total_supply");
+    $("total").textContent = total;
+    const missing = [];
+    for (let i = 1; i <= total; i++) if (!shown.has(i)) missing.push(i);
+    const owners = await Promise.all(missing.map((i) => read("owner_of", S.nativeToScVal(i, { type: "u32" }))));
+    missing.forEach((id, k) => {
+      shown.add(id);
+      const owner = owners[k];
+      const div = document.createElement("div");
+      div.className = "tile" + (owner === me ? " me" : "");
+      div.dataset.owner = owner;
+      div.innerHTML = `<div class="id">#${id}</div><a class="addr" target="_blank" href="${EXPLORER}/account/${owner}">${short(owner)}</a>`;
+      $("grid").prepend(div);
+    });
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+// ---------- Wallet ----------
+$("btnConnect").onclick = async () => {
+  try {
+    if (!(await Freighter.isConnected()).isConnected) return status('No encontré Freighter. <a href="https://www.freighter.app" target="_blank">Instálalo aquí</a>.', "err");
+    const { address, error } = await Freighter.requestAccess();
+    if (error || !address) return status(error?.message ?? "Conexión cancelada", "err");
+    const net = await Freighter.getNetwork();
+    if (net.networkPassphrase && net.networkPassphrase !== NETWORK_PASSPHRASE)
+      return status("Cambia Freighter a <b>Testnet</b> (⚙️ → Network) y vuelve a conectar.", "err");
+    me = address;
+    $("who").textContent = `Conectado: ${address}`;
+    document.querySelectorAll(".tile").forEach((t) => t.classList.toggle("me", t.dataset.owner === me));
+    const mine = await read("badge_of", new S.Address(me).toScVal());
+    if (mine) { status(`Ya tienes el badge <b>#${mine}</b> 🎉`, "ok"); return; }
+    $("btnMint").disabled = false;
+    status("Listo para acuñar 👇");
+  } catch (e) { status(explain(e), "err"); }
+};
+
+async function ensureFunded(address) {
+  try { return await server.getAccount(address); }
+  catch {
+    status("Tu cuenta es nueva: pidiendo XLM de prueba a Friendbot… 🤖");
+    await fetch(`${FRIENDBOT_URL}?addr=${encodeURIComponent(address)}`);
+    return await server.getAccount(address);
+  }
+}
+
+$("btnMint").onclick = async () => {
+  $("btnMint").disabled = true;
+  try {
+    const account = await ensureFunded(me);
+    status("Preparando transacción (simulando en la red)…");
+    let tx = new S.TransactionBuilder(account, { fee: S.BASE_FEE, networkPassphrase: NETWORK_PASSPHRASE })
+      .addOperation(contract.call("mint", new S.Address(me).toScVal())).setTimeout(60).build();
+    tx = await server.prepareTransaction(tx); // agrega footprint y fee de Soroban
+
+    status("Firma la transacción en Freighter ✍️");
+    const signed = await Freighter.signTransaction(tx.toXDR(), { networkPassphrase: NETWORK_PASSPHRASE, address: me });
+    if (signed.error) throw new Error(signed.error.message ?? signed.error);
+
+    status("Enviando a la red Stellar… ⏳");
+    const sent = await server.sendTransaction(S.TransactionBuilder.fromXDR(signed.signedTxXdr, NETWORK_PASSPHRASE));
+    if (sent.status === "ERROR") throw new Error(JSON.stringify(sent.errorResult));
+
+    let res;
+    for (let i = 0; i < 30; i++) {
+      res = await server.getTransaction(sent.hash);
+      if (res.status !== "NOT_FOUND") break;
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+    if (res.status !== "SUCCESS") throw new Error(`Transacción ${res.status}`);
+
+    const id = S.scValToNative(res.returnValue);
+    status(`🎉 ¡Badge <b>#${id}</b> acuñado! <a target="_blank" href="${EXPLORER}/tx/${sent.hash}">Ver transacción</a>`, "ok");
+    refresh();
+  } catch (e) {
+    console.error(e);
+    status(explain(e), "err");
+    $("btnMint").disabled = false;
+  }
+};
+
+if (CONTRACT_ID.startsWith("C_PEGA")) status("⚠️ Falta configurar CONTRACT_ID en web/config.js", "err");
+else { refresh(); setInterval(refresh, 4000); }
+</script>
+</body>
+</html>
