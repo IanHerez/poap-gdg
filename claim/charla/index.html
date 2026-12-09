@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#121316" />
-<title>Firmas, smart wallets y la era post-cuántica · GDG Tec CDMX</title>
+<title>Blockchain 101 con Tangem · Firmas, smart wallets y la era post-cuántica · GDG Tec CDMX</title>
 <link rel="icon" href="/badge.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,42 +50,79 @@
     </div>
   </div>
 </section>
+<!-- AGENDA -->
+<section class="slide light" id="agenda">
+  <div class="folio"><span>Agenda · 40 minutos</span><span>03</span></div>
+  <h2>De qué es una llave a una firma que resiste computadoras cuánticas</h2>
+  <div class="agenda fill">
+    <div class="r"><span class="an">01</span><div><h3>Blockchain 101</h3><p class="mute">Tres generaciones; en todas, quien tiene la llave controla los fondos</p></div><span class="k">5 min</span></div>
+    <div class="r" style="--i:1"><span class="an">02</span><div><h3>Firmas digitales</h3><p class="mute">Firmar, verificar y qué es una llave · en vivo</p></div><span class="k">7 min</span></div>
+    <div class="r hl-row" style="--i:2"><span class="an">03</span><div><h3><span data-tg class="ag-tg"></span> Tu llave en un chip</h3><p>Por qué una tarjeta, cómo empiezas y obtén tu Tangem</p></div><span class="k">8 min</span></div>
+    <div class="r" style="--i:3"><span class="an">04</span><div><h3>Smart wallets y agentes de IA</h3><p class="mute">La tarjeta como firmante y el MCP de Tangem · track del hackathon</p></div><span class="k">6 min</span></div>
+    <div class="r" style="--i:4"><span class="an">05</span><div><h3>Romper firmas</h3><p class="mute">RSA, un error en ECDSA y la amenaza cuántica · en vivo</p></div><span class="k">7 min</span></div>
+    <div class="r" style="--i:5"><span class="an">06</span><div><h3>La era post-cuántica</h3><p class="mute">ML-DSA en tu navegador y en la red de Stellar · en vivo</p></div><span class="k">7 min</span></div>
+  </div>
+</section>
 <!-- 3 · GENERACIONES -->
 <section class="slide dark" id="generaciones" style="justify-content:space-between">
-  <div class="folio"><span>Generaciones de blockchain</span><span>03</span></div>
+  <div class="folio"><span>01 Blockchain 101 · Generaciones</span><span>03</span></div>
   <h2>Tres generaciones, tres preguntas distintas</h2>
   <div class="grid g3">
     <div class="col r"><div class="logos"><svg class="logo" viewBox="0 0 24 24" role="img" aria-label="Bitcoin"><path fill="#F7931A" d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"/></svg></div><span class="k">1ª · 2009 · Bitcoin</span><span class="big">Dinero</span><p class="mute">¿Podemos transferir valor sin un banco en medio?</p></div>
     <div class="col r" style="--i:1"><div class="logos"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Ethereum"><circle cx="24" cy="24" r="24" fill="#627EEA"/><g transform="translate(11 11) scale(1.0833)"><path fill="#fff" d="M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35h.003zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z"/></g></svg></div><span class="k">2ª · 2015 · Ethereum</span><span class="big">Programas</span><p class="mute">¿Y si la blockchain ejecuta cualquier código? Nacen los contratos inteligentes.</p></div>
     <div class="col r" style="--i:2"><div class="logos"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Stellar"><circle cx="24" cy="24" r="24" fill="#eeebe3"/><g transform="translate(11 11) scale(1.0833)"><path fill="#121316" d="M12.003 1.716c-1.37 0-2.7.27-3.948.78A10.18 10.18 0 0 0 2.66 7.901a10.136 10.136 0 0 0-.797 3.954c0 .258.01.516.027.775a1.942 1.942 0 0 1-1.055 1.88L0 14.934v1.902l2.463-1.26.072-.032v.005l.77-.39.758-.385.066-.039 14.807-7.56 1.666-.847 3.392-1.732V2.694L17.792 5.86 3.744 13.025l-.104.055-.017-.115a8.286 8.286 0 0 1-.071-1.105c0-2.255.88-4.377 2.474-5.977a8.462 8.462 0 0 1 2.71-1.82 8.513 8.513 0 0 1 3.2-.654h.067a8.41 8.41 0 0 1 4.09 1.055l1.628-.83.126-.066a10.11 10.11 0 0 0-5.845-1.853zM24 7.143 5.047 16.808l-1.666.847L0 19.382v1.902l3.282-1.671 2.91-1.485 14.058-7.153.105-.055.016.115c.05.369.072.743.072 1.11 0 2.255-.88 4.383-2.475 5.978a8.461 8.461 0 0 1-2.71 1.82 8.305 8.305 0 0 1-3.2.654h-.06c-1.441 0-2.86-.369-4.102-1.061l-.066.033-1.683.857c.594.418 1.232.776 1.903 1.062a10.11 10.11 0 0 0 3.947.797 10.09 10.09 0 0 0 7.17-2.975 10.136 10.136 0 0 0 2.969-7.18c0-.259-.005-.523-.027-.781a1.942 1.942 0 0 1 1.055-1.88L24 9.044z"/></g></svg><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Solana"><defs><linearGradient id="solg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="#000"/><g transform="translate(11 11) scale(1.0833)"><path fill="url(#solg)" d="m23.8764 18.0313-3.962 4.1393a.9201.9201 0 0 1-.306.2106.9407.9407 0 0 1-.367.0742H.4599a.4689.4689 0 0 1-.2522-.0733.4513.4513 0 0 1-.1696-.1962.4375.4375 0 0 1-.0314-.2545.4438.4438 0 0 1 .117-.2298l3.9649-4.1393a.92.92 0 0 1 .3052-.2102.9407.9407 0 0 1 .3658-.0746H23.54a.4692.4692 0 0 1 .2523.0734.4531.4531 0 0 1 .1697.196.438.438 0 0 1 .0313.2547.4442.4442 0 0 1-.1169.2297zm-3.962-8.3355a.9202.9202 0 0 0-.306-.2106.941.941 0 0 0-.367-.0742H.4599a.4687.4687 0 0 0-.2522.0734.4513.4513 0 0 0-.1696.1961.4376.4376 0 0 0-.0314.2546.444.444 0 0 0 .117.2297l3.9649 4.1394a.9204.9204 0 0 0 .3052.2102c.1154.049.24.0744.3658.0746H23.54a.469.469 0 0 0 .2523-.0734.453.453 0 0 0 .1697-.1961.4382.4382 0 0 0 .0313-.2546.4444.4444 0 0 0-.1169-.2297zM.46 6.7225h18.7815a.9411.9411 0 0 0 .367-.0742.9202.9202 0 0 0 .306-.2106l3.962-4.1394a.4442.4442 0 0 0 .117-.2297.4378.4378 0 0 0-.0314-.2546.453.453 0 0 0-.1697-.196.469.469 0 0 0-.2523-.0734H4.7596a.941.941 0 0 0-.3658.0745.9203.9203 0 0 0-.3052.2102L.1246 5.9687a.4438.4438 0 0 0-.1169.2295.4375.4375 0 0 0 .0312.2544.4512.4512 0 0 0 .1692.196.4689.4689 0 0 0 .2518.0739z"/></g></svg></div><span class="k">3ª · hoy · Stellar, Solana y más</span><span class="big y">Escala</span><p class="mute">Segundos por bloque, centavos por transacción y activos reales.</p></div>
   </div>
+  <p class="lead">En las tres pasa lo mismo: <b class="y">quien tiene la llave privada controla los fondos</b>. Hoy vemos cómo funciona esa llave y dónde guardarla.</p>
   <div class="grid g3" style="border-top:1px solid #34353b;padding-top:20px">
     <p class="mute"><b class="y">US$277 mil M</b> en stablecoins <span class="k">DefiLlama · 9 dic 2026</span></p>
     <p class="mute"><b class="y">US$41.6 mil M</b> en activos reales tokenizados <span class="k">rwa.xyz · 30 nov 2026</span></p>
     <p class="mute"><b class="y">México #11</b> del mundo en adopción cripto <span class="k">Chainalysis 2026</span></p>
   </div>
 </section>
-<!-- TANGEM · QUÉ ES -->
-<section class="slide light" id="tangem">
-  <div class="folio"><span>Tangem Wallet</span><span>04</span></div>
-  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap">
-    <h2>Una hardware wallet del tamaño de una tarjeta</h2>
-    <span data-tg class="tg-big r"></span>
+<!-- 8 · QUÉ ES UNA FIRMA -->
+<section class="slide light" id="firma">
+  <div class="folio"><span>02 Firmas · Qué es una firma</span><span>08</span></div>
+  <h2>Firmar es probar que tienes la llave, sin mostrarla</h2>
+  <div class="demo fill" style="gap:22px">
+    <div class="steps" id="ed-steps"></div>
+    <div class="pipe">
+      <div class="stage" id="ed-s0"><span class="k">Mensaje</span><input type="text" id="ed-msg" value="Pago 10 XLM a Ana" aria-label="Mensaje a firmar" /><p class="mini mute">Escribe: la huella cambia en vivo</p></div>
+      <div class="arrow" id="ed-a0"><span>SHA-256</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><line x1="0" y1="6" x2="92" y2="6"/><path d="M90 1 L100 6 L90 11z"/></svg></div>
+      <div class="stage" id="ed-s1"><span class="k">Huella · 32 bytes</span><canvas id="ed-hash" data-cols="8"></canvas><p class="mini mute" id="ed-hash-note">cada cuadro es un byte</p></div>
+      <div class="arrow" id="ed-a1"><span>+ llave privada</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><line x1="0" y1="6" x2="92" y2="6"/><path d="M90 1 L100 6 L90 11z"/></svg></div>
+      <div class="stage" id="ed-s2"><span class="k">Firma Ed25519 · 64 bytes</span><canvas id="ed-sig" data-cols="16"></canvas><p class="mini mute" id="ed-sig-note">aún sin firmar</p></div>
+      <div class="arrow" id="ed-a2"><span>+ llave pública</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><line x1="0" y1="6" x2="92" y2="6"/><path d="M90 1 L100 6 L90 11z"/></svg></div>
+      <div class="stage" id="ed-s3"><span class="k">Verificar</span><div class="stamp-box" id="ed-stamp"><span class="mute mini">esperando firma</span></div></div>
+    </div>
+    <div class="btns"><button id="ed-sign" class="primary">Firmar</button><button id="ed-tamper">Cambiar una letra del mensaje</button></div>
   </div>
-  <div class="grid g3 fill" style="align-content:center">
-    <div class="col r"><span class="big">0</span><p>de 6,000,000 tarjetas hackeadas desde su lanzamiento en 2017</p></div>
-    <div class="col r" style="--i:1"><span class="big">EAL6+</span><p>Chip certificado, desarrollado con Samsung Semiconductors</p></div>
-    <div class="col r" style="--i:2"><span class="big">Sin frase</span><p>Tu respaldo son 2 o 3 tarjetas con la misma wallet, no 12 palabras en un papel</p></div>
-    <div class="col r" style="--i:3"><span class="big">NFC</span><p>Sin batería, sin USB, sin pantalla: la energía la da tu teléfono al acercarla</p></div>
-    <div class="col r" style="--i:4"><span class="big">100+</span><p>redes y más de 20,000 activos, incluida Stellar</p></div>
-    <div class="col r" style="--i:5"><span class="big">Auditada</span><p>Firmware revisado por Kudelski Security y Riscure. App open source</p></div>
+  <p class="k tgk"><span data-tg></span>Así firma Stellar: Ed25519 sobre la huella SHA-256. Con Tangem, el paso 3 ocurre dentro del chip y la llave nunca toca tu teléfono.</p>
+</section>
+<!-- 9 · CURVA ELÍPTICA -->
+<section class="slide light" id="curva">
+  <div class="folio"><span>02 Firmas · Qué es una llave</span><span>09</span></div>
+  <h2>Tu llave privada es un número; la pública, un punto</h2>
+  <div class="grid g2 fill" style="align-items:stretch">
+    <div class="demo" style="gap:12px">
+      <div class="btns"><button id="cv-real" class="on"><span>Sobre los reales</span></button><button id="cv-mod"><span>Módulo 97, como en cripto</span></button></div>
+      <svg class="art" id="curve-svg" viewBox="0 0 560 460" style="max-height:44vh" aria-label="Curva elíptica sobre los reales: suma de puntos"></svg>
+      <svg class="art" id="field-svg" viewBox="0 0 560 460" style="display:none;max-height:44vh" aria-label="La curva y² = x³ + 7 módulo 97: los múltiplos de G saltan sin patrón"></svg>
+      <div class="btns" id="cv-actions" style="display:none"><button id="cv-walk" class="primary">Calcular k · G</button><button id="cv-guess" disabled>Adivinar k a ciegas</button></div>
+      <div class="out" id="cv-out"></div>
+    </div>
+    <div class="rows">
+      <div class="r"><span class="k">Llave privada</span><p>Un número secreto <b>k</b> de 256 bits.</p></div>
+      <div class="r" style="--i:1"><span class="k">Llave pública</span><p>El punto <b>k · G</b>: sumar el punto G consigo mismo k veces. Toma milisegundos.</p></div>
+      <div class="r" style="--i:2"><span class="k">El candado</span><p>Los múltiplos de G saltan sin patrón. Dado k · G, encontrar k es el <b>logaritmo discreto</b>: con 2²⁵⁶ opciones, ni todas las computadoras del mundo terminarían.</p></div>
+      <div class="r" style="--i:3"><span class="k">Dónde se usa</span><p>ECDSA (Bitcoin, Ethereum) y Ed25519 (Stellar, Solana).</p></div>
+    </div>
   </div>
-  <p class="k">Fuente: tangem.com, diciembre 2026</p>
+  <p class="k tgk"><span data-tg></span>Ese número k es todo tu dinero. La pregunta es dónde lo guardas: en 12 palabras en un papel, o en un chip que lo genera y nunca lo deja salir.</p>
 </section>
 <!-- 5 · FIRMANTES Y TANGEM -->
 <section class="slide dark" id="firmantes">
-  <div class="folio"><span>Tangem Wallet · Firmar</span><span>05</span></div>
-  <h2>Por qué una tarjeta y no una frase secreta</h2>
+  <div class="folio"><span>03 Tangem · Dónde vive tu llave</span><span>05</span></div>
+  <h2>¿Dónde guardas tu llave? Mejor en un chip que en un papel</h2>
   <div class="grid g2 fill" style="align-items:center">
     <div class="rows">
       <div class="r"><span class="k">Frase secreta</span><p>12–24 palabras en software: quien las copia, controla tu cuenta.</p></div>
@@ -113,9 +150,26 @@
     </div>
   </div>
 </section>
+<!-- TANGEM · QUÉ ES -->
+<section class="slide light" id="tangem">
+  <div class="folio"><span>03 Tangem · Qué es</span><span>04</span></div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <h2>Una hardware wallet del tamaño de una tarjeta</h2>
+    <span data-tg class="tg-big r"></span>
+  </div>
+  <div class="grid g3 fill" style="align-content:center">
+    <div class="col r"><span class="big">0</span><p>de 6,000,000 tarjetas hackeadas desde su lanzamiento en 2017</p></div>
+    <div class="col r" style="--i:1"><span class="big">EAL6+</span><p>Chip certificado, desarrollado con Samsung Semiconductors</p></div>
+    <div class="col r" style="--i:2"><span class="big">Sin frase</span><p>Tu respaldo son 2 o 3 tarjetas con la misma wallet, no 12 palabras en un papel</p></div>
+    <div class="col r" style="--i:3"><span class="big">NFC</span><p>Sin batería, sin USB, sin pantalla: la energía la da tu teléfono al acercarla</p></div>
+    <div class="col r" style="--i:4"><span class="big">100+</span><p>redes y más de 20,000 activos, incluida Stellar</p></div>
+    <div class="col r" style="--i:5"><span class="big">Auditada</span><p>Firmware revisado por Kudelski Security y Riscure. App open source</p></div>
+  </div>
+  <p class="k">Fuente: tangem.com, diciembre 2026</p>
+</section>
 <!-- TANGEM · CÓMO EMPIEZAS -->
 <section class="slide light" id="empieza">
-  <div class="folio"><span>Tangem Wallet · Cómo empiezas</span><span>06</span></div>
+  <div class="folio"><span>03 Tangem · Cómo empiezas</span><span>06</span></div>
   <h2>De la caja a tu primera firma</h2>
   <div class="grid g4" style="align-items:stretch">
     <div class="ob r"><span class="obn">1</span><svg viewBox="0 0 120 80" class="obi"><rect x="20" y="10" width="80" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><rect x="32" y="22" width="18" height="18" fill="currentColor"/><rect x="70" y="22" width="18" height="18" fill="currentColor"/><rect x="32" y="50" width="18" height="12" fill="currentColor"/><rect x="58" y="48" width="10" height="10" fill="currentColor"/><rect x="74" y="52" width="14" height="10" fill="currentColor"/></svg><h3>Escanea el QR</h3><p class="mute">Consigue tu set de tarjetas con el link de la comunidad.</p></div>
@@ -127,7 +181,7 @@
 </section>
 <!-- 7 · NFT DE RECUERDO -->
 <section class="slide dark" id="nft">
-  <div class="folio"><span>Tu wallet física · Tangem</span><span>07</span></div>
+  <div class="folio"><span>03 Tangem · Obtén tu wallet</span><span>07</span></div>
   <div class="grid g2 fill" style="align-items:center">
     <div style="display:flex;flex-direction:column;gap:28px">
       <div class="r tg-hero"><svg class="tg-logo" viewBox="0 0 87 20" role="img" aria-label="Tangem"><path fill="currentColor" fill-rule="evenodd" d="M3.414.82h7.576c1.195 0 1.792 0 2.249.233.402.203.727.53.932.931.233.457.233 1.054.233 2.249V5.5H0V4.233c0-1.195 0-1.792.233-2.249.203-.401.53-.727.932-.931C1.622.82 2.219.82 3.414.82m10.991 8.64H9.603l.002.665v8.695h1.386c1.195 0 1.792 0 2.25-.233.4-.203.726-.53.931-.931.233-.457.233-1.054.233-2.25zM4.8 9.82H0v5.947c0 1.195 0 1.792.233 2.249.205.401.53.728.932.931.457.233 1.054.233 2.249.233H4.8zm18.954 2.698c0 1.832 1 2.868 2.925 2.868.685 0 1.166-.11 1.518-.24v-1.777c-.315.13-.648.186-1.093.186-.703 0-1.11-.39-1.11-1.24V7.226h2.128V5.542h-2.128V3.414h-2.24v2.128H22.46v1.684h1.295zm11.673-.684c0 1.24-1.018 1.961-2.388 1.961-1.11 0-1.555-.537-1.555-1.35 0-1.185 1.092-1.574 2.795-1.574h1.148zm-6.164.703c0 2.017 1.462 2.868 3.24 2.868 1.48 0 2.331-.537 2.96-1.37v1.185h2.203V8.873c0-2.646-1.702-3.534-3.868-3.534s-3.96.943-4.146 3.2h2.165c.112-.961.685-1.516 1.851-1.516 1.315 0 1.759.647 1.759 1.943v.5h-1.203c-2.777 0-4.96.813-4.96 3.07m10.248 2.683V5.542h2.24v1.536c.463-.944 1.536-1.74 3.128-1.74 1.943 0 3.313 1.13 3.313 3.794v6.088h-2.24V9.336c0-1.462-.592-2.128-1.924-2.128-1.26 0-2.277.777-2.277 2.313v5.699zm17.72-5.07c0 1.85-1.128 2.96-2.683 2.96-1.444 0-2.554-1.11-2.554-2.905v-.148c0-1.758.962-2.96 2.628-2.96 1.61 0 2.61 1.091 2.61 2.923zm-7.421 5.403c.259 1.85 1.628 3.22 4.664 3.22 2.998 0 4.905-1.425 4.923-4.275V5.542h-2.24v1.48c-.555-.962-1.517-1.683-3.109-1.683-2.498 0-4.35 2.035-4.35 4.755v.13c0 2.794 1.87 4.607 4.295 4.607 1.425 0 2.628-.87 3.165-1.795v1.425c0 1.74-.963 2.61-2.703 2.61-1.462 0-2.202-.556-2.387-1.518zm16.099-.148c-2.85 0-4.905-1.869-4.905-4.922v-.148c0-2.998 2.055-4.996 4.812-4.996 2.406 0 4.572 1.425 4.572 4.885v.647H63.3c.074 1.832 1 2.868 2.665 2.868 1.352 0 2.055-.536 2.221-1.48h2.166c-.315 2.036-1.962 3.146-4.442 3.146m-2.573-6.032h4.83c-.11-1.666-.962-2.406-2.35-2.406-1.35 0-2.258.907-2.48 2.406m8.645-3.83v9.677h2.24V9.428c0-1.48 1.018-2.22 2.128-2.22 1.092 0 1.721.61 1.721 2.035v5.977h2.24V9.428c0-1.48 1.018-2.22 2.129-2.22s1.72.61 1.72 2.035v5.977h2.24V9.095c0-2.665-1.443-3.756-3.22-3.756-1.203 0-2.536.536-3.276 1.74-.481-1.204-1.48-1.74-2.74-1.74-1.425 0-2.48.777-2.942 1.684v-1.48z" clip-rule="evenodd"/></svg></div>
@@ -144,8 +198,8 @@
 </section>
 <!-- 4 · SMART WALLETS -->
 <section class="slide light" id="cuentas">
-  <div class="folio"><span>Smart wallets</span><span>04</span></div>
-  <h2>Dos tipos de cuenta: una llave o un contrato</h2>
+  <div class="folio"><span>04 Smart wallets · Cuentas programables</span><span>04</span></div>
+  <h2>Una cuenta puede ser una llave… o un contrato con reglas</h2>
   <svg class="art fill r" viewBox="0 0 1200 420" style="max-height:52vh" aria-label="Cuenta clásica: una llave controla la cuenta. Smart wallet: varios firmantes pasan por __check_auth">
     <text x="0" y="24" font-size="18" fill="#5f5e5a">CUENTA CLÁSICA · G…</text>
     <g transform="translate(20 70)">
@@ -181,7 +235,7 @@
 </section>
 <!-- 6 · AGENTES Y MCP -->
 <section class="slide light" id="agentes">
-  <div class="folio"><span>Tangem · Agentes de IA y MCP</span><span>06</span></div>
+  <div class="folio"><span>04 Smart wallets · Agentes de IA y MCP</span><span>06</span></div>
   <h2>El agente propone, tú firmas con la tarjeta</h2>
   <div class="grid g4 fill" style="align-items:center">
     <div class="demo r"><span class="k">01</span><h3>Agente de IA</h3><p class="mute">«Mándale 10 USDC a Ana»</p></div>
@@ -194,54 +248,14 @@
     <div class="col"><span class="k">Idea para construir</span><p>Reglas entre el agente y la firma: límites, direcciones permitidas, alertas.</p></div>
   </div>
 </section>
-<!-- 8 · QUÉ ES UNA FIRMA -->
-<section class="slide light" id="firma">
-  <div class="folio"><span>Firmas digitales</span><span>08</span></div>
-  <h2>Firmar es probar que tienes la llave, sin mostrarla</h2>
-  <div class="demo fill" style="gap:22px">
-    <div class="steps" id="ed-steps"></div>
-    <div class="pipe">
-      <div class="stage" id="ed-s0"><span class="k">Mensaje</span><input type="text" id="ed-msg" value="Pago 10 XLM a Ana" aria-label="Mensaje a firmar" /><p class="mini mute">Escribe: la huella cambia en vivo</p></div>
-      <div class="arrow" id="ed-a0"><span>SHA-256</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><line x1="0" y1="6" x2="92" y2="6"/><path d="M90 1 L100 6 L90 11z"/></svg></div>
-      <div class="stage" id="ed-s1"><span class="k">Huella · 32 bytes</span><canvas id="ed-hash" data-cols="8"></canvas><p class="mini mute" id="ed-hash-note">cada cuadro es un byte</p></div>
-      <div class="arrow" id="ed-a1"><span>+ llave privada</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><line x1="0" y1="6" x2="92" y2="6"/><path d="M90 1 L100 6 L90 11z"/></svg></div>
-      <div class="stage" id="ed-s2"><span class="k">Firma Ed25519 · 64 bytes</span><canvas id="ed-sig" data-cols="16"></canvas><p class="mini mute" id="ed-sig-note">aún sin firmar</p></div>
-      <div class="arrow" id="ed-a2"><span>+ llave pública</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><line x1="0" y1="6" x2="92" y2="6"/><path d="M90 1 L100 6 L90 11z"/></svg></div>
-      <div class="stage" id="ed-s3"><span class="k">Verificar</span><div class="stamp-box" id="ed-stamp"><span class="mute mini">esperando firma</span></div></div>
-    </div>
-    <div class="btns"><button id="ed-sign" class="primary">Firmar</button><button id="ed-tamper">Cambiar una letra del mensaje</button></div>
-  </div>
-  <p class="k tgk"><span data-tg></span>Con Tangem, el paso 3 ocurre dentro del chip: la llave privada nunca toca tu teléfono. Stellar firma así: Ed25519 sobre la huella SHA-256.</p>
-</section>
-<!-- 9 · CURVA ELÍPTICA -->
-<section class="slide light" id="curva">
-  <div class="folio"><span>Firmas digitales · Curvas elípticas</span><span>09</span></div>
-  <h2>Tu llave privada es un número; la pública, un punto</h2>
-  <div class="grid g2 fill" style="align-items:stretch">
-    <div class="demo" style="gap:12px">
-      <div class="btns"><button id="cv-real" class="on"><span>Sobre los reales</span></button><button id="cv-mod"><span>Módulo 97, como en cripto</span></button></div>
-      <svg class="art" id="curve-svg" viewBox="0 0 560 460" style="max-height:44vh" aria-label="Curva elíptica sobre los reales: suma de puntos"></svg>
-      <svg class="art" id="field-svg" viewBox="0 0 560 460" style="display:none;max-height:44vh" aria-label="La curva y² = x³ + 7 módulo 97: los múltiplos de G saltan sin patrón"></svg>
-      <div class="btns" id="cv-actions" style="display:none"><button id="cv-walk" class="primary">Calcular k · G</button><button id="cv-guess" disabled>Adivinar k a ciegas</button></div>
-      <div class="out" id="cv-out"></div>
-    </div>
-    <div class="rows">
-      <div class="r"><span class="k">Llave privada</span><p>Un número secreto <b>k</b> de 256 bits.</p></div>
-      <div class="r" style="--i:1"><span class="k">Llave pública</span><p>El punto <b>k · G</b>: sumar el punto G consigo mismo k veces. Toma milisegundos.</p></div>
-      <div class="r" style="--i:2"><span class="k">El candado</span><p>Los múltiplos de G saltan sin patrón. Dado k · G, encontrar k es el <b>logaritmo discreto</b>: con 2²⁵⁶ opciones, ni todas las computadoras del mundo terminarían.</p></div>
-      <div class="r" style="--i:3"><span class="k">Dónde se usa</span><p>ECDSA (Bitcoin, Ethereum) y Ed25519 (Stellar, Solana).</p></div>
-    </div>
-  </div>
-  <p class="k tgk"><span data-tg></span>Ese número secreto k es lo que guarda el chip de tu tarjeta Tangem. Lo genera con entropía de sus sensores físicos.</p>
-</section>
 <!-- 10 · ROMPER RSA -->
 <section class="slide dark" id="rsa">
-  <div class="folio"><span>Romper criptografía vieja · RSA</span><span>10</span></div>
+  <div class="folio"><span>05 Romper firmas · La matemática</span><span>10</span></div>
   <h2>RSA: multiplicar es fácil, factorizar no</h2>
   <div class="grid g2 fill">
     <div style="display:flex;flex-direction:column;gap:20px">
       <p class="serif r" style="font-size:clamp(38px,5vw,84px);line-height:1">p × q = <span class="y">N</span></p>
-      <p class="mute">La llave pública es N. La privada sale de conocer p y q. Si factorizas N, puedes firmar como el dueño.</p>
+      <p class="mute">La llave pública es N; la privada sale de conocer p y q. Romper una firma es encontrar la llave privada a partir de la pública. Con llaves cortas, basta una laptop.</p>
       <div class="rows">
         <div><span class="k">1994 · RSA-129</span><p class="mute">426 bits. Unos 600 voluntarios en internet.</p></div>
         <div><span class="k">2009 · RSA-768</span><p class="mute">768 bits. Unos 2 años de cálculo.</p></div>
@@ -262,7 +276,7 @@
 </section>
 <!-- 11 · ROMPER ECDSA -->
 <section class="slide light" id="ecdsa">
-  <div class="folio"><span>Romper criptografía · Un error de implementación</span><span>11</span></div>
+  <div class="folio"><span>05 Romper firmas · La implementación</span><span>11</span></div>
   <h2>Repite un número al azar y regalas tu llave</h2>
   <div class="grid g2 fill">
     <div style="display:flex;flex-direction:column;gap:18px">
@@ -284,13 +298,13 @@
 </section>
 <!-- 13 · SHOR -->
 <section class="slide accent" id="shor" style="justify-content:space-between">
-  <div class="folio"><span>La amenaza cuántica</span><span>12</span></div>
+  <div class="folio"><span>05 Romper firmas · La física</span><span>12</span></div>
   <h1 class="r" style="font-size:clamp(40px,6vw,104px);max-width:18ch">Una computadora cuántica grande haría todo esto fácil.</h1>
   <svg class="art r" style="--i:1;max-height:16vh" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-label="Ondas que interfieren">
     <path class="draw" d="M0 60 Q 50 0 100 60 T 200 60 T 300 60 T 400 60 T 500 60 T 600 60 T 700 60 T 800 60 T 900 60 T 1000 60 T 1100 60 T 1200 60" fill="none" stroke="#121316" stroke-width="3"/>
     <path class="draw" style="--i:1" d="M0 60 Q 75 115 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60" fill="none" stroke="#121316" stroke-width="3" opacity=".5"/>
   </svg>
-  <p class="k tgk"><span data-tg></span>Aplica a toda la industria por igual: Bitcoin, Ethereum, Stellar y todas las wallets de hoy.</p>
+  <p class="k tgk"><span data-tg></span>Esto aplica a toda la industria por igual: Bitcoin, Ethereum, Stellar y todas las wallets de hoy, de software o de hardware. La respuesta son nuevas firmas.</p>
   <div class="grid g3">
     <div class="col r"><span class="k">1994 · Shor</span><p>Un algoritmo cuántico factoriza N y resuelve el logaritmo discreto en tiempo razonable: rompe RSA, ECDSA y Ed25519.</p></div>
     <div class="col r" style="--i:1"><span class="k">Hoy</span><p>Las máquinas cuánticas aún son pequeñas y ruidosas; nadie sabe con certeza cuándo serán suficientes.</p></div>
@@ -299,14 +313,14 @@
 </section>
 <!-- 14 · TAMAÑOS -->
 <section class="slide dark" id="tamanos">
-  <div class="folio"><span>Firmas post-cuánticas · El costo</span><span>13</span></div>
+  <div class="folio"><span>06 Post-cuántica · El costo</span><span>13</span></div>
   <h2>Cada cuadro es de 32 bytes</h2>
   <div class="rows fill" id="sizes"></div>
   <p class="k">Cuadro tenue: llave pública · cuadro sólido: firma. Fuentes: FIPS 204, FIPS 205, discusión de CAP-0087.</p>
 </section>
 <!-- 14 · ML-DSA EN VIVO -->
 <section class="slide light" id="mldsa">
-  <div class="folio"><span>Firmas post-cuánticas · ML-DSA en vivo</span><span>14</span></div>
+  <div class="folio"><span>06 Post-cuántica · ML-DSA en vivo</span><span>14</span></div>
   <h2>Una firma que resiste computadoras cuánticas</h2>
   <div class="demo fill">
     <div class="steps" id="pq-steps"></div>
@@ -327,16 +341,17 @@
 </section>
 <!-- 15 · WALLET POST-CUÁNTICA ON-CHAIN -->
 <section class="slide dark" id="pqwallet">
-  <div class="folio"><span>Firmas post-cuánticas · En la red</span><span>15</span></div>
+  <div class="folio"><span>06 Post-cuántica · En la red</span><span>15</span></div>
   <h2>Tu wallet post-cuántica, en Stellar, ahora</h2>
   <div class="grid g2 fill">
     <div style="display:flex;flex-direction:column;gap:18px">
-      <p class="lead mute">Una smart wallet cuyo <span class="mono y">__check_auth</span> solo acepta firmas ML-DSA. La desplegamos y acuña el POAP del evento con tu llave de la sección anterior.</p>
+      <p class="lead mute">Una smart wallet cuyo <span class="mono y">__check_auth</span> solo acepta firmas ML-DSA. Se despliega, acuña el POAP con tu llave y queda guardada en este navegador para que la exportes.</p>
       <pre class="out" style="background:#0a0b0d;padding:18px;border-left:4px solid var(--yellow)">fn __check_auth(env, payload, firma: BytesN&lt;2420&gt;, ..) {
     let llave: BytesN&lt;1312&gt; = env.storage()…;
     <span class="y">env.crypto().ml_dsa_44_verify(&amp;llave, &amp;payload, &amp;firma, ..);</span>
 }</pre>
       <div class="result" id="w-result"></div>
+      <div class="vault" id="vault"></div>
     </div>
     <div class="demo">
       <span class="k">En vivo · testnet de Stellar</span>
@@ -344,8 +359,7 @@
       <div class="btns"><button id="w-go" class="primary">Desplegar mi wallet y acuñar</button><button id="w-bad">Probar con firma alterada</button></div>
     </div>
   </div>
-  <div class="vault" id="vault"></div>
-  <p class="k">La llave de tu wallet post-cuántica se guarda en este navegador y la puedes exportar. Las wallets con passkey no se exportan: la llave nunca sale del chip de tu teléfono.</p>
+
 </section>
 <!-- 17 · CIERRE -->
 <section class="slide light" id="cierre" style="justify-content:space-between">
@@ -354,7 +368,7 @@
     <div style="display:flex;flex-direction:column;gap:22px">
       <h1><i>Gracias</i></h1>
       <p style="font-weight:600">Ian Hernández · Clavely · Embajador de Tangem</p>
-      <p class="mute">Tu llave, en tu bolsillo. Consigue tu Tangem con el QR y constrúyele algo en el track del hackathon. El código de hoy está en el repo.</p>
+      <p class="mute">Tu llave controla tus fondos, firmar prueba que la tienes y dónde la guardas lo cambia todo. Consigue tu Tangem con el QR y constrúyele algo en el track del hackathon.</p>
       <div class="small-qrs">
         <figure><img src="/charla/qr-repo.svg" alt="QR del repositorio" /><figcaption class="k">Repo</figcaption></figure>
         <figure><img src="/charla/qr-x.svg" alt="QR a X @IanClavely" /><figcaption class="k">X</figcaption></figure>
@@ -370,8 +384,9 @@
   <div class="folio" style="border-bottom:none;border-top:1px solid var(--rule-l);padding:14px 0 0"><span>@IanClavely · github.com/IanHerez/poap-gdg</span><span>poap-gdg-claim.vercel.app/charla</span></div>
 </section>
 
+
 <button class="tg-fab" id="tg-fab" aria-label="Obtén tu Tangem Wallet: mostrar QR"><img src="/charla/qr-tangem.svg" alt="" /><span><span data-tg></span>Obtén tu Tangem</span></button>
 <div class="tg-overlay" id="tg-overlay" hidden><div class="tg-ov-in"><span data-tg class="tg-big"></span><img src="/charla/qr-tangem.svg" alt="QR para obtener tu Tangem Wallet" /><p class="mono">join.tangem.com/MsTz/6d72kc9w</p><p class="k">Toca o pulsa Esc para cerrar</p></div></div>
-<nav class="nav" aria-label="Navegación"><button id="prev" aria-label="Anterior">↑</button><span id="pos">1 / 18</span><button id="next" aria-label="Siguiente">↓</button></nav>
+<nav class="nav" aria-label="Navegación"><button id="prev" aria-label="Anterior">↑</button><span id="pos">1 / 19</span><button id="next" aria-label="Siguiente">↓</button></nav>
 </body>
 </html>

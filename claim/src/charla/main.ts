@@ -74,6 +74,39 @@ const stamp = (id: string, ok: boolean, title: string, sub = "") =>
 
 /* ================= Navegación ================= */
 const slides = [...document.querySelectorAll<HTMLElement>(".slide")];
+
+// Ajuste a pantalla: todo el contenido de la sección se envuelve en .fit y,
+// si no cabe en la altura de la pantalla, se reduce con zoom hasta que quepa.
+const fits = slides.map((sl) => {
+  const w = document.createElement("div");
+  w.className = "fit";
+  w.style.justifyContent = sl.style.justifyContent;
+  while (sl.firstChild) w.append(sl.firstChild);
+  sl.append(w);
+  return w;
+});
+const fitOne = (sl: HTMLElement, w: HTMLElement) => {
+  if (innerWidth <= 700) { w.style.zoom = ""; return; }
+  w.style.zoom = "1"; w.style.flex = "none"; w.style.height = "auto";
+  const cs = getComputedStyle(sl);
+  const availH = sl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const availW = sl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const k = Math.min(1, availH / w.scrollHeight, availW / w.scrollWidth);
+  w.style.flex = ""; w.style.height = "";
+  w.style.zoom = k < 0.995 ? String(Math.max(0.45, k)) : "";
+};
+let fitTimer = 0;
+const fitAll = () => { cancelAnimationFrame(fitTimer); fitTimer = requestAnimationFrame(() => slides.forEach((sl, i) => fitOne(sl, fits[i]))); };
+addEventListener("resize", fitAll);
+document.fonts?.ready.then(fitAll);
+addEventListener("load", fitAll);
+// Las demos agregan contenido (gráficas, ecuaciones, wallets): reajusta esa sección.
+slides.forEach((sl, i) => {
+  let t = 0;
+  new MutationObserver(() => { clearTimeout(t); t = window.setTimeout(() => fitOne(sl, fits[i]), 60); })
+    .observe(fits[i], { childList: true, subtree: true, characterData: true });
+});
+fitAll();
 slides.forEach((s, i) => {
   const num = s.querySelector(".folio span:last-child");
   if (num && /^\d+$/.test(num.textContent!.trim())) num.textContent = String(i + 1).padStart(2, "0");
@@ -496,12 +529,12 @@ function renderVault() {
   if (!all.length) { el.innerHTML = ""; return; }
   el.innerHTML =
     `<div class="vault-head"><span class="k">Guardadas en este navegador · ${all.length}</span><span class="mini mute">Solo testnet. Quien tenga la llave privada controla la wallet: no la compartas.</span></div>` +
-    all.map((w, i) => `<div class="vrow" data-i="${i}">
+    `<div class="vlist">` + all.map((w, i) => `<div class="vrow" data-i="${i}">
       <div class="vinfo"><a class="mono" href="${EXPLORER}/contract/${w.wallet}" target="_blank" rel="noopener">${short(w.wallet, 8)}</a>
         <span class="mini mute">${w.tokenId ? `<b class="y">Badge #${w.tokenId}</b> · ` : ""}${new Date(w.created).toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" })}</span></div>
       <div class="btns"><button data-a="show">Ver llave privada</button><button data-a="copy">Copiar</button><button data-a="export">Exportar .json</button><button data-a="use">Usar</button><button data-a="del" title="Olvidar">✕</button></div>
       <div class="secret" hidden><span class="k">Semilla ML-DSA-44 (32 bytes) · llave privada</span><code>${w.seed}</code></div>
-    </div>`).join("");
+    </div>`).join("") + `</div>`;
 }
 document.addEventListener("click", async (ev) => {
   const b = (ev.target as HTMLElement).closest<HTMLButtonElement>("#vault button[data-a]");

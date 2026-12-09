@@ -82,26 +82,28 @@ Después actualiza el `CONTRACT_ID` en `claim/src/config.ts`, `claim/public/proy
 
 URL: **https://poap-gdg-claim.vercel.app/charla** · navega con ↑ ↓ / espacio.
 
-> **Prioridad: Tangem.** El QR `join.tangem.com/MsTz/6d72kc9w` aparece en la portada (1), en las secciones 6, 7 y 18, y en el botón amarillo «Obtén tu Tangem» de todas las demás. **Tecla `T`**: muestra el QR en pantalla completa en cualquier momento (Esc para cerrar).
+> **Prioridad: Tangem.** El QR `join.tangem.com/MsTz/6d72kc9w` aparece en la portada (1), en las secciones 9, 10 y 19, y en el botón amarillo «Obtén tu Tangem» de todas las demás. **Tecla `T`**: muestra el QR en pantalla completa en cualquier momento (Esc para cerrar).
 
-| # | Sección | Qué haces en vivo |
-|---|---|---|
-| 1 | Portada con QR de Tangem | Invita a escanear desde el inicio |
-| 2–3 | Quién soy (embajador de Tangem), generaciones | — |
-| 4 | Qué es Tangem | 0 de 6M tarjetas hackeadas, EAL6+, sin frase, NFC, 100+ redes |
-| 5 | Por qué una tarjeta y no una frase | Animación de la tarjeta firmando |
-| 6 | De la caja a tu primera firma | Los 4 pasos + QR |
-| 7 | Tu llave, en una tarjeta (QR grande) | Pausa: que todos escaneen. Menciona el NFT en poap-gdg-claim.vercel.app |
-| 8–9 | Smart wallets, agentes de IA + MCP de Tangem | Track del hackathon |
-| 10 | Qué es una firma | «Firmar» → «Cambiar una letra» → ✗ |
-| 11 | Curva elíptica | «Módulo 97» → «Calcular k · G» → «Adivinar k a ciegas» |
-| 12 | Romper RSA | 64 bits → 96 bits; gráfica hasta 2048 |
-| 13 | ECDSA con k repetido (PS3) | Botón 1 → botón 2: llave robada |
-| 14–15 | Shor, tamaños | — |
-| 16 | ML-DSA en el navegador | Crear llave → firmar → alterar un bit |
-| 17 | Wallet PQ on-chain | Desplegar y acuñar; luego firma alterada; ver/exportar la llave |
-| 18 | Cierre con QR de Tangem | Termina con el QR en pantalla |
+| Min | # | Acto · sección | Qué haces en vivo |
+|---|---|---|---|
+| 0–3 | 1–3 | Portada (QR Tangem), quién soy, agenda | Invita a escanear desde el inicio |
+| 3–8 | 4 | **01 Blockchain 101** · generaciones | Cierra con: «quien tiene la llave controla los fondos» |
+| 8–15 | 5 | **02 Firmas** · qué es una firma | «Firmar» → «Cambiar una letra» → ✗ |
+| | 6 | · qué es una llave | «Módulo 97» → «Calcular k · G» → «Adivinar k a ciegas» |
+| 15–23 | 7 | **03 Tangem** · dónde vive tu llave | Chip vs. papel; animación de la tarjeta |
+| | 8 | · qué es Tangem | 0 de 6M hackeadas, EAL6+, sin frase, NFC, 100+ redes |
+| | 9 | · cómo empiezas | 4 pasos |
+| | 10 | · obtén tu wallet (QR grande) | **Pausa: que todos escaneen.** Menciona el NFT |
+| 23–29 | 11 | **04 Smart wallets** · cuentas programables | La tarjeta como firmante + reglas en contrato |
+| | 12 | · agentes de IA y MCP | Track Tangem del hackathon |
+| 29–36 | 13 | **05 Romper firmas** · RSA | 64 → 96 bits; gráfica hasta 2048 |
+| | 14 | · ECDSA con k repetido (PS3) | Botón 1 → botón 2: llave robada. Remata con el hardware auditado |
+| | 15 | · Shor | Afecta a toda la industria; la respuesta son nuevas firmas |
+| 36–40 | 16 | **06 Post-cuántica** · tamaños | — |
+| | 17 | · ML-DSA en vivo | Crear llave → firmar → alterar un bit |
+| | 18 | · wallet PQ en Stellar | Desplegar y acuñar (~20 s); firma alterada; exportar llave |
+| 40 | 19 | Cierre con QR de Tangem | Termina con el QR en pantalla |
 
-Cada clic en la sección 17 crea una wallet nueva y acuña un badge en el POAP del evento (cuenta en el contador).
+Cada clic en la sección 18 crea una wallet nueva y acuña un badge en el POAP del evento (cuenta en el contador).
 La llave exportada (`.llave-pq.json`) se copia a `pq/` y funciona con `npm run mint`.
 Prueba E2E desde terminal: `cd claim && node --experimental-strip-types scripts/test-pq-chain.ts [--tamper]`.
