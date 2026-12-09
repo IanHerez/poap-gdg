@@ -3,7 +3,7 @@
 Material del workshop **Blockchain 101** del GDG Tecnológico de Monterrey CDMX.
 Teoría: Manuel Flores · Práctica: Ian Hernández ([@IanClavely](https://x.com/IanClavely))
 
-En este repo está todo lo que usamos en el taller: un contrato inteligente en **Soroban** (Rust) que entrega un NFT de asistencia, la app para reclamarlo con tu huella y los comandos para que despliegues tu propia versión en la testnet de Stellar.
+En este repo está todo lo que usamos en el taller: una **smart wallet post-cuántica** en Soroban (Rust), un contrato que entrega un NFT de asistencia como recuerdo y la app para reclamarlo con tu huella, todo en la testnet de Stellar.
 
 <table>
 <tr>
@@ -17,8 +17,8 @@ En este repo está todo lo que usamos en el taller: un contrato inteligente en *
 | Nivel | Qué haces | Necesitas | Tiempo |
 |---|---|---|---|
 | [1 · Reclama tu NFT](#nivel-1--reclama-tu-nft) | Creas una wallet con tu huella y acuñas tu badge | Tu celular | 2 min |
-| [2 · Tu propio POAP](#nivel-2--despliega-tu-propio-poap) | Compilas y despliegas el contrato | Cuenta de GitHub y laptop | 25 min |
-| [3 · Retos](#nivel-3--retos) | Modificas el contrato y escribes tests | Haber hecho el nivel 2 | Para casa |
+| [2 · Wallet post-cuántica](#nivel-2--tu-wallet-post-cuántica) | Creas una wallet con firma ML-DSA y acuñas con ella | Laptop con Node y Rust | 15 min |
+| [3 · Retos](#nivel-3--retos) | Ideas para el hackathon | Ganas de construir | Para el hackathon |
 
 No necesitas saber programar para el nivel 1.
 
@@ -60,15 +60,13 @@ Tu wallet es un contrato (empieza con `C…`) controlado por tu passkey. Puedes 
 
 ---
 
-## Nivel 2 · Despliega tu propio POAP
+## Nivel 2 · Tu wallet post-cuántica
 
-### 1. Abre un Codespace
+Una smart wallet en Stellar controlada por una llave **ML-DSA-44** (FIPS 204), un esquema de firma diseñado para resistir computadoras cuánticas. La red la verifica de forma nativa desde el protocolo 30 ([CAP-0087](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md)). Con ella acuñas el POAP del evento.
 
-En esta página: botón verde **Code → Codespaces → Create codespace on main**.
-Se instalan Rust y `stellar-cli` solos (uno o dos minutos). Cuando la terminal diga `✅ Listo`, sigue.
+### 1. Prepara tu máquina
 
-<details>
-<summary>¿Prefieres tu propia máquina?</summary>
+Necesitas Node 22+, Rust y `stellar-cli`:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -76,64 +74,52 @@ rustup target add wasm32v1-none
 brew install stellar-cli        # o: cargo install --locked stellar-cli
 git clone https://github.com/IanHerez/poap-gdg && cd poap-gdg
 ```
-En macOS también necesitas `xcode-select --install`.
-</details>
+En macOS también necesitas `xcode-select --install`. Si prefieres no instalar nada, abre un Codespace (botón verde **Code → Codespaces**): ya trae Rust, `stellar-cli` y Node.
 
-### 2. Corre los tests
-
-```bash
-cargo test
-```
-Debes ver `19 passed`.
-
-### 3. Crea tu identidad, compila y despliega
+### 2. Crea tu llave y despliega la wallet
 
 ```bash
-# Tu identidad en testnet, con XLM de prueba de Friendbot
-stellar keys generate yo --network testnet --fund
-
-# Compila el contrato a WebAssembly
-stellar contract build
-
-# Despliega TU POAP (cambia el nombre y el símbolo)
-stellar contract deploy \
-  --wasm target/wasm32v1-none/release/poap_gdg.wasm \
-  --source-account yo --network testnet --alias mipoap \
-  -- \
-  --admin yo --name "POAP de Ana" --symbol "ANA" \
-  --uri "https://example.com/metadata.json" --max_supply 10
+stellar keys generate yo --network testnet --fund   # cuenta que paga el despliegue
+cd pq && npm install && npm run keygen && cd ..     # llave ML-DSA-44 en pq/.llave-pq.json
+./scripts/deploy-pq.sh yo                           # despliega tu wallet (contrato C...)
 ```
 
-### 4. Acuña y consulta
+### 3. Acuña con firma post-cuántica
 
 ```bash
-stellar contract invoke --id mipoap --source-account yo --network testnet -- mint --to yo
-stellar contract invoke --id mipoap --source-account yo --network testnet -- total_supply
-stellar contract invoke --id mipoap --source-account yo --network testnet -- owner_of --token_id 1
+cd pq && npm run mint
 ```
 
-Intenta acuñar dos veces. ¿Qué error sale? Búscalo en [`contracts/poap/src/lib.rs`](contracts/poap/src/lib.rs).
+Verás algo así:
 
-También puedes acuñar en el POAP oficial del evento desde la terminal:
-
-```bash
-stellar contract invoke --id CCZHFUXQT5RLIFY664YA6BBNY6HDJOULJ45V3YTLMLPK3HJB53RQ4YWQ \
-  --source-account yo --network testnet -- mint --to yo
 ```
+Firma ML-DSA-44: 2420 bytes (Ed25519 usa 64) en 8 ms
+Instrucciones de CPU (incluye verificar ML-DSA): 2,872,524
+Badge #7 acuñado con firma post-cuántica.
+```
+
+Prueba también `ALTERAR_FIRMA=1 npm run mint` con una wallet nueva: la red rechaza la firma con `Error(Auth, InvalidAction)`.
+
+| | Ed25519 | ML-DSA-44 |
+|---|---|---|
+| Llave pública | 32 bytes | 1,312 bytes |
+| Firma | 64 bytes | 2,420 bytes |
+
+El contrato está en [`contracts/pq-account/src/lib.rs`](contracts/pq-account/src/lib.rs): guarda tu llave pública y su `__check_auth` llama a `env.crypto().ml_dsa_44_verify(...)`. Tu llave privada nunca sale de `pq/.llave-pq.json`, que no se sube a git.
 
 ---
 
 ## Nivel 3 · Retos
 
-Escribe un test para cada uno en [`contracts/poap/src/test.rs`](contracts/poap/src/test.rs) y corre `cargo test`.
-
 | Dificultad | Reto | Pista |
 |---|---|---|
-| Fácil | Cambia el nombre y el símbolo y despliega tu propio POAP | Nivel 2 |
-| Medio | Agrega `burn()` para destruir tu propio badge | `require_auth` del dueño y `remove` de `Owner` y `BadgeOf` |
-| Medio | Escribe un test que provoque el error `SoldOut` | Usa un `max_supply` pequeño |
-| Difícil | Que solo se pueda acuñar durante el evento | `env.ledger().timestamp()` |
-| Difícil | Pedir un código secreto dicho en voz alta | Guarda su hash con `env.crypto().sha256(...)` |
+| Medio | Agrega `burn()` al POAP para destruir tu propio badge | `require_auth` del dueño y `remove` de `Owner` y `BadgeOf` |
+| Medio | Wallet híbrida: exige firma Ed25519 **y** ML-DSA | `ed25519_verify` + `ml_dsa_44_verify` en `__check_auth` |
+| Difícil | Límite de gasto diario en la wallet post-cuántica | Revisa `auth_contexts` y guarda lo gastado por día |
+| Difícil | Recuperación: una segunda llave que puede reemplazar la principal | Una función `rotate` que solo autoriza la llave de respaldo |
+| Track Tangem | Reglas entre un agente de IA y la firma con la tarjeta | Construye sobre el MCP de Tangem: `mcp.tangem.org/mcp` |
+
+Escribe tests en `contracts/*/src/test.rs` y corre `cargo test`.
 
 ---
 
@@ -159,7 +145,9 @@ Contrato del evento en testnet: [`CCZHFUXQ…4YWQ`](https://stellar.expert/explo
 
 ```
 poap-gdg/
-├── contracts/poap/      El contrato en Rust y sus 19 tests
+├── contracts/poap/      El contrato del POAP en Rust y sus 19 tests
+├── contracts/pq-account/ Smart wallet post-cuántica (ML-DSA-44) y sus tests
+├── pq/                  Scripts para crear la llave ML-DSA y firmar con ella
 ├── claim/               App web para reclamar con passkey (Vite + TypeScript, en Vercel)
 │   ├── src/             Wallet con passkey y llamada a mint
 │   ├── api/             Servidor que patrocina la comisión vía el relayer

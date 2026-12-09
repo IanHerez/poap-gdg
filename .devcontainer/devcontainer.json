@@ -1,12 +1,24 @@
 {
   "name": "POAP GDG - Soroban",
   "image": "mcr.microsoft.com/devcontainers/rust:1-bookworm",
-  "hostRequirements": { "cpus": 4 },
-  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "hostRequirements": {
+    "cpus": 4
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh && (cd pq && npm install)",
   "customizations": {
     "vscode": {
-      "extensions": ["rust-lang.rust-analyzer", "tamasfe.even-better-toml"]
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml"
+      ]
     }
   },
-  "forwardPorts": [8000]
+  "forwardPorts": [
+    8000
+  ],
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  }
 }

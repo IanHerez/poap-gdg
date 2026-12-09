@@ -21,7 +21,8 @@ La llave del admin vive en `~/.config/stellar/identity/clavely.toml` y la API ke
 - [ ] El repo es **público** (el QR y los Codespaces no funcionan si es privado).
 - [ ] Reclamar un NFT de punta a punta desde tu celular con passkey.
 - [ ] Abrir el proyector y ver aparecer el badge.
-- [ ] Abrir un Codespace desde cero y cronometrar `setup.sh`. Si tarda, activa Prebuilds (Settings → Codespaces).
+- [ ] Demo post-cuántica lista: `cd pq && npm run keygen -- --force && cd .. && ./scripts/deploy-pq.sh pq-demo`. Cada wallet acuña un solo POAP, así que crea una nueva antes de subir.
+- [ ] Plan B de la demo abierto en el navegador: la transacción del badge #6 (ver abajo).
 - [ ] Hotspot listo por si falla el wifi.
 
 ## Durante el taller
@@ -41,17 +42,34 @@ La llave del admin vive en `~/.config/stellar/identity/clavely.toml` y la API ke
 | El passkey en el celular de alguien | Freighter en `/proyector` sin `?modo=proyector`, o airdrop |
 | El relayer o Vercel | Airdrop desde tu terminal |
 | El wifi del Tec | Hotspot; la app funciona con datos móviles |
-| El Codespace | Seguir el código en la pantalla; el nivel 2 se puede hacer en casa |
+| La demo post-cuántica | Mostrar la transacción ya hecha: https://stellar.expert/explorer/testnet/tx/10f83389db94c18478d75ff4c34dc7f44795a213b5ebed06955dd7e5598d4f44 |
 
-## Guion sugerido (~70 min)
+## Guion (40 min)
 
-| Min | Bloque | Qué hacer |
+| Min | Bloque | Diapositivas |
 |---|---|---|
-| 0–5 | Presentación | Quién eres y puente con la parte de Manuel |
-| 5–20 | Wallet y badge | QR → todos reclaman → proyector en vivo → flujo end-to-end |
-| 20–35 | El contrato | Recorrer `mint` en `lib.rs` y la decisión soulbound |
-| 35–55 | Manos al código | Codespace → `cargo test` → desplegar su propio POAP |
-| 55–70 | Cierre | Historia, adopción, salarios y preguntas |
+| 0–3 | Presentación | Portada, quién soy, agenda |
+| 3–11 | Generaciones y usos | Generaciones, cifras, México, por qué Stellar |
+| 11–21 | Smart wallets | Cuenta vs contrato, firmantes, agentes de IA y MCP de Tangem |
+| 21–28 | NFT de recuerdo | QR → todos reclaman con passkey → flujo end-to-end |
+| 28–37 | Post-cuántica | Amenaza, tamaños, CAP-0087, demo en vivo |
+| 37–40 | Cierre | Salarios, redes y preguntas |
+
+## Wallet post-cuántica (demo)
+
+| | |
+|---|---|
+| Contrato | `contracts/pq-account` · ML-DSA-44 vía `ml_dsa_44_verify` (CAP-0087, protocolo 30) |
+| Wallet de prueba | `CAM52S6SX6YDVIVEIZFCW4MCQ2SHCRG2SH6HSWHF7NVBVQILRRHNOQPE` (ya tiene el badge #6) |
+| Identidad que paga | `pq-demo` |
+| Tx de referencia | badge #6 · 2,872,879 instrucciones · sobre de 3,288 bytes |
+
+```bash
+cd pq && npm run keygen -- --force   # llave nueva
+cd .. && ./scripts/deploy-pq.sh pq-demo
+cd pq && npm run mint                # en vivo
+ALTERAR_FIRMA=1 npm run mint         # solo con una wallet que aún no acuña: debe fallar
+```
 
 ## Volver a desplegar
 
