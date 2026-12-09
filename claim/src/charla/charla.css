@@ -272,8 +272,8 @@ input[type=text] { font: 500 clamp(16px, 1.4vw, 22px) var(--mono); padding: 12px
 
 /* ---------- Logo de Tangem ---------- */
 .tg-logo { display: block; height: 100%; width: auto; }
-.folio-r { display: flex; align-items: center; gap: 16px; }
-.folio-tg { height: clamp(13px, 1.05vw, 17px); color: var(--paper); opacity: .9; display: block; }
+.folio-r { display: flex; align-items: center; gap: clamp(14px, 1.4vw, 22px); }
+.folio-tg { height: clamp(22px, calc(var(--u) * 2), 34px); color: var(--paper); display: block; }
 .light .folio-tg, .accent .folio-tg { color: var(--ink); }
 .folio-r > span:last-child { padding-left: 16px; border-left: 1px solid currentColor; line-height: 1; }
 .tg-hero { height: clamp(28px, 3vw, 46px); color: var(--paper); }

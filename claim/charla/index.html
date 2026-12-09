@@ -96,7 +96,7 @@
     </div>
     <div class="btns"><button id="ed-sign" class="primary">Firmar</button><button id="ed-tamper">Cambiar una letra del mensaje</button></div>
   </div>
-  <p class="k tgk"><span data-tg></span>Así firma Stellar: Ed25519 sobre la huella SHA-256. Con Tangem, el paso 3 ocurre dentro del chip y la llave nunca toca tu teléfono.</p>
+  <p class="k tgk">Así firma Stellar: Ed25519 sobre la huella SHA-256. Con Tangem, el paso 3 ocurre dentro del chip y la llave nunca toca tu teléfono.</p>
 </section>
 <!-- 9 · CURVA ELÍPTICA -->
 <section class="slide light" id="curva">
@@ -117,7 +117,7 @@
       <div class="r" style="--i:3"><span class="k">Dónde se usa</span><p>ECDSA (Bitcoin, Ethereum) y Ed25519 (Stellar, Solana).</p></div>
     </div>
   </div>
-  <p class="k tgk"><span data-tg></span>Ese número k es todo tu dinero. La pregunta es dónde lo guardas: en 12 palabras en un papel, o en un chip que lo genera y nunca lo deja salir.</p>
+  <p class="k tgk">Ese número k es todo tu dinero. La pregunta es dónde lo guardas: en 12 palabras en un papel, o en un chip que lo genera y nunca lo deja salir.</p>
 </section>
 <!-- 5 · FIRMANTES Y TANGEM -->
 <section class="slide dark" id="firmantes">
@@ -272,7 +272,7 @@
       <div class="tchart" id="rsa-chart"></div>
     </div>
   </div>
-  <p class="k tgk"><span data-tg></span>Por eso las wallets modernas, incluida Tangem, usan curvas elípticas: llaves de 256 bits en lugar de 2048.</p>
+  <p class="k tgk">Por eso las wallets modernas, incluida Tangem, usan curvas elípticas: llaves de 256 bits en lugar de 2048.</p>
 </section>
 <!-- 11 · ROMPER ECDSA -->
 <section class="slide light" id="ecdsa">
@@ -294,7 +294,7 @@
       <div class="btns"><button id="ec-sign" class="primary">1 · Firmar dos pagos con el mismo k</button><button id="ec-break" disabled>2 · Recuperar la llave</button></div>
     </div>
   </div>
-  <p class="k tgk"><span data-tg></span>La lección: el azar y la llave deben vivir en hardware auditado. En Tangem, la llave nace en un chip EAL6+ y nunca sale.</p>
+  <p class="k tgk">La lección: el azar y la llave deben vivir en hardware auditado. En Tangem, la llave nace en un chip EAL6+ y nunca sale.</p>
 </section>
 <!-- 13 · SHOR -->
 <section class="slide accent" id="shor" style="justify-content:space-between">
@@ -304,7 +304,7 @@
     <path class="draw" d="M0 60 Q 50 0 100 60 T 200 60 T 300 60 T 400 60 T 500 60 T 600 60 T 700 60 T 800 60 T 900 60 T 1000 60 T 1100 60 T 1200 60" fill="none" stroke="#121316" stroke-width="3"/>
     <path class="draw" style="--i:1" d="M0 60 Q 75 115 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60" fill="none" stroke="#121316" stroke-width="3" opacity=".5"/>
   </svg>
-  <p class="k tgk"><span data-tg></span>Esto aplica a toda la industria por igual: Bitcoin, Ethereum, Stellar y todas las wallets de hoy, de software o de hardware. La respuesta son nuevas firmas.</p>
+  <p class="k tgk">Esto aplica a toda la industria por igual: Bitcoin, Ethereum, Stellar y todas las wallets de hoy, de software o de hardware. La respuesta son nuevas firmas.</p>
   <div class="grid g3">
     <div class="col r"><span class="k">1994 · Shor</span><p>Un algoritmo cuántico factoriza N y resuelve el logaritmo discreto en tiempo razonable: rompe RSA, ECDSA y Ed25519.</p></div>
     <div class="col r" style="--i:1"><span class="k">Hoy</span><p>Las máquinas cuánticas aún son pequeñas y ruidosas; nadie sabe con certeza cuándo serán suficientes.</p></div>
@@ -385,7 +385,7 @@
 </section>
 
 
-<button class="tg-fab" id="tg-fab" aria-label="Obtén tu Tangem Wallet: mostrar QR"><img src="/charla/qr-tangem.svg" alt="" /><span><span data-tg></span>Obtén tu Tangem</span></button>
+<button class="tg-fab" id="tg-fab" aria-label="Obtén tu Tangem Wallet: mostrar QR"><img src="/charla/qr-tangem.svg" alt="" /><span>Obtén tu Tangem</span></button>
 <div class="tg-overlay" id="tg-overlay" hidden><div class="tg-ov-in"><span data-tg class="tg-big"></span><img src="/charla/qr-tangem.svg" alt="QR para obtener tu Tangem Wallet" /><p class="mono">join.tangem.com/MsTz/6d72kc9w</p><p class="k">Toca o pulsa Esc para cerrar</p></div></div>
 <nav class="nav" aria-label="Navegación"><button id="prev" aria-label="Anterior">↑</button><span id="pos">1 / 19</span><button id="next" aria-label="Siguiente">↓</button></nav>
 </body>
